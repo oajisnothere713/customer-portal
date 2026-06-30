@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solar Industries Customer Portal — Dashboard for managing deliveries, signing dockets, and tracking contract utilisation.">
+  <title>Dashboard — Solar Industries Customer Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">SI</div>
+      <div class="logo-text">
+        <strong>Solar Industries</strong>
+        <span>Customer Portal</span>
+      </div>
+    </div>
+
+    <div class="cust-badge">
+      <strong>JK Cement Works, Panna, Madhya Pradesh</strong>
+      Customer ID · 6201
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-label">MAIN</div>
+      <div class="nav-item active" data-nav="dashboard" id="nav-dashboard">
+        <span class="icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" data-nav="deliveries" id="nav-deliveries">
+        <span class="icon">🚛</span> My Deliveries
+        <span class="nav-badge grey" id="badge-deliveries">7</span>
+      </div>
+      <div class="nav-item" data-nav="sign" id="nav-sign">
+        <span class="icon">✍️</span> Sign Dockets
+        <span class="nav-badge" id="badge-sign">2</span>
+      </div>
+    </nav>
+
+    <nav class="nav-section">
+      <div class="nav-label">FINANCE</div>
+      <div class="nav-item">
+        <span class="icon">📄</span> Invoices
+      </div>
+      <div class="nav-item">
+        <span class="icon">📋</span> Contract Usage
+      </div>
+    </nav>
+
+    <nav class="nav-section">
+      <div class="nav-label">ACCOUNT</div>
+      <div class="nav-item">
+        <span class="icon">📍</span> My Sites
+      </div>
+      <div class="nav-item">
+        <span class="icon">⚙️</span> Settings
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">RS</div>
+      <div class="footer-info">
+        <strong>Rajesh Sharma</strong>
+        <span>Site Manager</span>
+      </div>
+      <button class="logout-btn" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN AREA ─── -->
+  <div class="main">
+
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle">Welcome back, Rajesh · JK Cement Works, Panna</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost btn-sm" data-action="export">📥 Export</button>
+        <button class="notif-btn" title="Notifications">
+          🔔
+          <span class="red-dot"></span>
+        </button>
+        <div class="user-pill">
+          <div class="avatar sm">RS</div>
+          <span>Rajesh Sharma</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <div class="content">
+
+      <!-- ━━━ SCREEN 1: DASHBOARD ━━━ -->
+      <section id="screen-dashboard">
+
+        <!-- Alert Banner -->
+        <div class="alert-banner" id="alert-banner">
+          <span class="alert-icon">⚠️</span>
+          <span class="alert-text"><strong id="pending-count">2</strong> delivery dockets require your signature</span>
+          <button class="btn-orange btn-sm" data-sign="BL-2025-043">Sign dockets →</button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Deliveries today</div>
+            <div class="kpi-val">3</div>
+            <div class="kpi-sub">29 Jun 2026</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Deliveries this month</div>
+            <div class="kpi-val">18</div>
+            <div class="kpi-sub">Jun 2026</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Invoiced</div>
+            <div class="kpi-val">₹38.4L</div>
+            <div class="kpi-sub">Jun 2026</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Contract utilised</div>
+            <div class="kpi-val">64%</div>
+            <div class="kpi-sub">1,280 / 2,000 t</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dash-grid">
+
+          <!-- Left Column -->
+          <div>
+            <!-- Today's Deliveries -->
+            <div class="card mb-10">
+              <div class="card-head">
+                <span class="card-title">Today's Deliveries</span>
+                <a class="link-sm" data-action="view-deliveries">View all →</a>
+              </div>
+              <div class="card-body" id="todays-deliveries">
+                <!-- populated by JS -->
+              </div>
+            </div>
+
+            <!-- Upcoming This Week -->
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">Upcoming this week</span>
+              </div>
+              <div class="card-body">
+                <div class="sched-row">
+                  <span class="sched-date">30 Jun</span>
+                  <span class="sched-info"><strong>2 deliveries</strong> · Panna Pit A</span>
+                </div>
+                <div class="sched-row">
+                  <span class="sched-date">01 Jul</span>
+                  <span class="sched-info"><strong>1 delivery</strong> · Panna Pit B</span>
+                </div>
+                <div class="sched-row">
+                  <span class="sched-date">03 Jul</span>
+                  <span class="sched-info"><strong>3 deliveries</strong> · Itauri-Jharkua</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <!-- Requires Your Action -->
+            <div class="card action-card mb-10">
+              <div class="card-head">
+                <span class="card-title" style="color:#DC2626">⚠️ Requires your action</span>
+              </div>
+              <div class="card-body" id="action-items">
+                <!-- populated by JS -->
+              </div>
+            </div>
+
+            <!-- Contract Utilisation -->
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">Contract Utilisation</span>
+                <a class="link-sm">View contract →</a>
+              </div>
+              <div class="card-body">
+                <div class="util-label">
+                  <span>1,280 t delivered</span>
+                  <span>2,000 t contracted</span>
+                </div>
+                <div class="util-bar">
+                  <div class="util-fill" style="width:64%"></div>
+                </div>
+                <div class="util-label">
+                  <span style="font-weight:700; color:#1E293B">64%</span>
+                  <span>of annual contract</span>
+                </div>
+                <div class="util-stat">
+                  <div class="util-stat-item">
+                    <label>Monthly invoiced</label>
+                    <strong>₹38.4L</strong>
+                  </div>
+                  <div class="util-stat-item">
+                    <label>YTD invoiced</label>
+                    <strong>₹2.14 Cr</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ━━━ SCREEN 2: MY DELIVERIES ━━━ -->
+      <section id="screen-deliveries" class="hidden">
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <input type="text" class="search-input" id="search-input" placeholder="Search by blast ID, site, operator…">
+          <button class="fchip active" data-cat="all" id="cat-all">All</button>
+          <div id="cat-chips" style="display:inline-flex; gap:4px;">
+            <button class="fchip" data-cat="BULK">BULK</button>
+            <button class="fchip" data-cat="IS&PE">IS&PE</button>
+          </div>
+          <div style="margin-left:auto; display:flex; gap:6px;">
+            <button class="btn-ghost btn-sm">📥 CSV</button>
+            <button class="btn-ghost btn-sm">📥 PDF</button>
+          </div>
+        </div>
+
+        <!-- Site Chips -->
+        <div class="site-chips" id="site-chips">
+          <button class="fchip active" data-site="all">All sites</button>
+          <button class="fchip" data-site="Panna Pit A">Panna Pit A</button>
+          <button class="fchip" data-site="Panna Pit B">Panna Pit B</button>
+          <button class="fchip" data-site="Itauri-Jharkua Block">Itauri-Jharkua Block</button>
+        </div>
+
+        <!-- Status Tabs -->
+        <div class="tab-bar" id="tab-bar">
+          <button class="tab active" data-status="all">All <span class="cnt" id="cnt-all">7</span></button>
+          <button class="tab" data-status="in_progress">In Progress <span class="cnt" id="cnt-in_progress">0</span></button>
+          <button class="tab" data-status="planned">Planned <span class="cnt" id="cnt-planned">0</span></button>
+          <button class="tab" data-status="awaiting">Awaiting Signature <span class="cnt" id="cnt-awaiting">0</span></button>
+          <button class="tab" data-status="signed">Signed <span class="cnt" id="cnt-signed">0</span></button>
+          <button class="tab" data-status="submitted">Submitted <span class="cnt" id="cnt-submitted">0</span></button>
+        </div>
+
+        <!-- Delivery List -->
+        <div class="card">
+          <div id="delivery-list">
+            <!-- populated by JS -->
+          </div>
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">📭</div>
+            <p>No deliveries match your filters</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ━━━ SCREEN 3: SIGN DOCKETS ━━━ -->
+      <section id="screen-sign" class="hidden">
+        <div id="sign-content">
+          <!-- populated by JS -->
+        </div>
+      </section>
+
+    </div><!-- /.content -->
+  </div><!-- /.main -->
+</div><!-- /.shell -->
+
+<!-- ─── DETAIL DRAWER OVERLAY ─── -->
+<div class="overlay hidden" id="detail-overlay">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2 id="drawer-title">—</h2>
+      <span id="drawer-chip"></span>
+      <button class="close-btn">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-content">
+      <!-- populated by JS -->
+    </div>
+    <div class="drawer-footer" id="drawer-footer-content">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ─── PASSWORD MODAL OVERLAY ─── -->
+<div class="overlay hidden" id="pwd-overlay">
+  <div class="modal-center">
+    <div class="modal-card">
+      <div class="modal-icon">🔐</div>
+      <div class="modal-title">Confirm your identity</div>
+      <div class="modal-sub">Enter your password to record your digital signature</div>
+      <input type="password" class="pwd-input" id="pwd-input" placeholder="Enter your password">
+      <div class="pwd-error" id="pwd-error">Please enter your password</div>
+      <div class="modal-actions">
+        <button class="btn-ghost" data-action="pwd-cancel">Cancel</button>
+        <button class="btn-orange" data-action="pwd-confirm">Record signature</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

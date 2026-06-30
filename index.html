@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solar Industries Customer Portal – Track deliveries, sign dockets, and manage invoices in one unified enterprise portal.">
+  <title>Sign In · Solar Industries Customer Portal</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<!-- ===== LEFT BRAND PANEL ===== -->
+<aside class="brand-panel">
+
+  <!-- Decorative circles -->
+  <div class="deco deco-1"></div>
+  <div class="deco deco-2"></div>
+  <div class="deco deco-3"></div>
+
+  <!-- Top: Logo + brand -->
+  <header class="brand-top">
+    <div class="logo-row">
+      <div class="logo-mark">SI</div>
+      <div class="logo-text">
+        <span class="logo-name">Solar Industries</span>
+        <span class="logo-tag">Customer Portal</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Middle: Hero copy -->
+  <div class="brand-hero">
+    <h1 class="hero-headline">Track every delivery.<br>Sign every docket.<br>One portal.</h1>
+    <p class="hero-desc">A unified platform for Solar Industries customers to monitor dispatches, digitally acknowledge deliveries, and access invoices — all in real time.</p>
+
+    <ul class="feature-list">
+      <li class="feature-item">
+        <span class="feature-icon"><i class="ti ti-truck-delivery"></i></span>
+        <div>
+          <strong>Live Delivery Tracking</strong>
+          <span>GPS-enabled fleet visibility from dispatch to doorstep.</span>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-icon"><i class="ti ti-signature"></i></span>
+        <div>
+          <strong>Digital Docket Signing</strong>
+          <span>Paperless proof-of-delivery with e-signatures.</span>
+        </div>
+      </li>
+      <li class="feature-item">
+        <span class="feature-icon"><i class="ti ti-file-invoice"></i></span>
+        <div>
+          <strong>Invoice &amp; Ledger Access</strong>
+          <span>Download invoices and view outstanding balances anytime.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Bottom: Footer -->
+  <footer class="brand-footer">
+    <span>&copy; 2026 Solar Industries India Ltd. All rights reserved.</span>
+  </footer>
+</aside>
+
+
+<!-- ===== RIGHT LOGIN PANEL ===== -->
+<main class="login-panel">
+  <div class="login-card">
+
+    <!-- Heading -->
+    <h2 class="login-title">Sign in to your portal</h2>
+    <p class="login-subtitle">Enter your credentials to access your Solar Industries customer dashboard.</p>
+
+    <!-- Customer badge -->
+    <div class="customer-badge">
+      <div class="badge-avatar">JK</div>
+      <div class="badge-info">
+        <strong>JK Cement Works</strong>
+        <span>Panna, Madhya Pradesh &middot; Customer ID 6201</span>
+      </div>
+      <a href="#" class="link badge-switch" id="switchAccount">Switch</a>
+    </div>
+
+    <!-- Form -->
+    <form id="loginForm" autocomplete="off" onsubmit="return false;">
+
+      <!-- Email -->
+      <label class="field-label" for="email">Email address</label>
+      <div class="inp-wrap">
+        <i class="ti ti-user lead"></i>
+        <input id="email" class="inp" type="email" placeholder="rajesh.sharma@jkcement.com" autocomplete="email">
+      </div>
+
+      <!-- Password -->
+      <label class="field-label" for="password">Password</label>
+      <div class="inp-wrap">
+        <i class="ti ti-lock lead"></i>
+        <input id="password" class="inp has-eye" type="password" placeholder="Enter your password" autocomplete="current-password">
+        <button type="button" class="eye" id="eyeToggle" aria-label="Toggle password visibility">
+          <i class="ti ti-eye" id="eyeIcon"></i>
+        </button>
+      </div>
+
+      <!-- Remember + Forgot -->
+      <div class="row-between">
+        <label class="check-label" id="rememberLabel">
+          <span class="check" id="rememberBox"><i class="ti ti-check check-icon" id="checkIcon"></i></span>
+          <span>Keep me signed in</span>
+        </label>
+        <a href="#" class="link" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <!-- Sign In button -->
+      <button type="button" class="btn-orange" id="signInBtn">
+        <span>Sign in</span>
+        <i class="ti ti-arrow-right"></i>
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="divider"><span>OR</span></div>
+
+    <!-- SSO button -->
+    <button type="button" class="btn-sso" id="ssoBtn">
+      <i class="ti ti-shield-lock"></i>
+      <span>Sign in with company SSO</span>
+    </button>
+
+    <!-- Support -->
+    <p class="support-text">
+      Having trouble signing in? <a href="#" class="link" id="supportLink">Contact portal support</a>
+    </p>
+
+    <p class="security-note">
+      <i class="ti ti-lock-check"></i>
+      <span>256-bit TLS encrypted &middot; SOC 2 Type II compliant</span>
+    </p>
+
+  </div>
+</main>
+
+<!-- JS -->
+<script src="js/login.js"></script>
+</body>
+</html>
