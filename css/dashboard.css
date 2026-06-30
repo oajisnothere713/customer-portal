@@ -292,6 +292,9 @@ button {
   align-items: center;
   justify-content: space-between;
 }
+.card-body {
+  padding: 18px 20px;
+}
 .card-title { font-size: 14px; font-weight: 700; }
 .link-sm { font-size: 12.5px; color: #1E3A5C; font-weight: 600; cursor: pointer; text-decoration: none; }
 .link-sm:hover { text-decoration: underline; }

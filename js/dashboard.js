@@ -105,12 +105,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const act = document.getElementById('action-items');
       act.innerHTML = '';
-      pendingAll.forEach(d => {
+      pendingAll.forEach((d, index) => {
+        const borderStyle = index < pendingAll.length - 1 ? 'border-bottom:1px solid #F5F7FA;' : '';
         act.innerHTML += `
-          <div class="mb-10">
-            <div style="font-size:13px; font-weight:700; margin-bottom:5px;">${d.id}</div>
-            <div style="font-size:11px; color:#6B7280;">${d.site} · ${d.products[0].name}</div>
-            <button class="btn-orange btn-sm" style="width:100%; margin-top:8px;" onclick="goToSign('${d.id}')">Sign docket</button>
+          <div style="padding:14px 0; ${borderStyle}">
+            <div style="display:flex;align-items:flex-start;gap:10px">
+              <div style="width:30px;height:30px;background:#FEF2F2;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="font-size:14px;color:#DC2626">✍️</span></div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:700">${d.id}</div>
+                <div style="font-size:11.5px;color:#6B7280;margin-top:3px;line-height:1.5">${d.site} · ${d.products[0].name} ${d.products[0].qty} ${d.products[0].unit}<br>Delivered by ${d.operator} · ${d.date}</div>
+                <div style="font-size:10.5px;color:#DC2626;font-weight:600;margin-top:5px">Waiting signature · invoice on hold</div>
+              </div>
+            </div>
+            <button class="btn-orange btn-sm" style="width:100%; margin-top:12px; justify-content:center; padding:9px" onclick="goToSign('${d.id}')">Sign docket</button>
           </div>
         `;
       });
