@@ -52,8 +52,7 @@ The prototype includes 7 hardcoded delivery records with realistic Indian mining
 
 ## Notes
 
-- This is a **frontend-only prototype** — no backend, no API calls
-- All data is hardcoded in JavaScript
+- This is a **frontend-only prototype** 
 - Sign-in accepts any credentials (no validation)
 - The signature pad supports both mouse and touch input
 

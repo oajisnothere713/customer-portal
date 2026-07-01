@@ -1,465 +1,520 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const DELIVERIES = [
-    { id:'BL-2025-045', docket:'DKT-2026-5045', step:1, site:'Panna Pit A', date:'29 Jun 2026', time:'ETA 08:45', vehicle:'MH-12-BMD-01', operator:'Suresh Yadav', shotfirer:'Mahesh Verma', departure:'07:30', arrival:'—', deliveredAt:'in transit',
-      products:[{name:'Bulk Emulsion',cat:'BULK',qty:42,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:400,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:120,unit:'holes'}] },
-    { id:'BL-2025-046', docket:'DKT-2026-5046', step:0, site:'Panna Pit B', date:'29 Jun 2026', time:'14:00', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', departure:'—', arrival:'—', deliveredAt:'scheduled',
-      products:[{name:'ANFO',cat:'BULK',qty:18,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:200,unit:'ea'}], services:[{name:'Stemming',qty:80,unit:'holes'}] },
-    { id:'BL-2025-043', docket:'DKT-2026-5043', step:3, site:'Panna Pit A', date:'28 Jun 2026', time:'06:45', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', departure:'05:10', arrival:'06:45', deliveredAt:'28 Jun 06:45',
-      products:[{name:'ANFO',cat:'BULK',qty:24,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:300,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:96,unit:'holes'}] },
-    { id:'BL-2025-044', docket:'DKT-2026-5044', step:3, site:'Itauri-Jharkua Block', date:'28 Jun 2026', time:'09:10', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', departure:'07:20', arrival:'09:10', deliveredAt:'28 Jun 09:10',
-      products:[{name:'Bulk Emulsion',cat:'BULK',qty:15,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:500,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
-    { id:'BL-2025-042', docket:'DKT-2026-5042', step:4, site:'Panna Pit B', date:'24 Jun 2026', time:'14:32', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', departure:'12:40', arrival:'14:02', deliveredAt:'24 Jun 14:02',
-      products:[{name:'ANFO',cat:'BULK',qty:20,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:160,unit:'ea'}], services:[{name:'Stemming',qty:72,unit:'holes'}] },
-    { id:'BL-2025-041', docket:'DKT-2026-5041', step:5, site:'Panna Pit A', date:'25 Jun 2026', time:'14:20', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', departure:'05:30', arrival:'06:55', deliveredAt:'23 Jun 06:55', invoiceRef:'INV-2026-0891',
-      products:[{name:'Bulk Emulsion',cat:'BULK',qty:36,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:280,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:88,unit:'holes'}] },
-    { id:'BL-2025-040', docket:'DKT-2026-5040', step:5, site:'Itauri-Jharkua Block', date:'22 Jun 2026', time:'11:48', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', departure:'09:15', arrival:'11:05', deliveredAt:'21 Jun 11:05', invoiceRef:'INV-2026-0890',
-      products:[{name:'ANFO',cat:'BULK',qty:28,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:600,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
-  ];
+const DELIVERIES = [
+  { id:'BL-2025-045', docket:'DKT-2026-5045', step:1, site:'Panna Pit A', date:'29 Jun 2026', time:'ETA 08:45', vehicle:'MH-12-BMD-01', operator:'Suresh Yadav', shotfirer:'Mahesh Verma', departure:'07:30', arrival:'—', deliveredAt:'in transit',
+    products:[{name:'Bulk Emulsion',cat:'BULK',qty:42,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:400,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:120,unit:'holes'}] },
+  { id:'BL-2025-046', docket:'DKT-2026-5046', step:0, site:'Panna Pit B', date:'29 Jun 2026', time:'14:00', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', departure:'—', arrival:'—', deliveredAt:'scheduled',
+    products:[{name:'ANFO',cat:'BULK',qty:18,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:200,unit:'ea'}], services:[{name:'Stemming',qty:80,unit:'holes'}] },
+  { id:'BL-2025-043', docket:'DKT-2026-5043', step:3, site:'Panna Pit A', date:'28 Jun 2026', time:'06:45', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', departure:'05:10', arrival:'06:45', deliveredAt:'28 Jun 06:45',
+    products:[{name:'ANFO',cat:'BULK',qty:24,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:300,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:96,unit:'holes'}] },
+  { id:'BL-2025-044', docket:'DKT-2026-5044', step:3, site:'Itauri-Jharkua Block', date:'28 Jun 2026', time:'09:10', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', departure:'07:20', arrival:'09:10', deliveredAt:'28 Jun 09:10',
+    products:[{name:'Bulk Emulsion',cat:'BULK',qty:15,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:500,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
+  { id:'BL-2025-042', docket:'DKT-2026-5042', step:4, site:'Panna Pit B', date:'24 Jun 2026', time:'14:32', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', departure:'12:40', arrival:'14:02', deliveredAt:'24 Jun 14:02',
+    products:[{name:'ANFO',cat:'BULK',qty:20,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:160,unit:'ea'}], services:[{name:'Stemming',qty:72,unit:'holes'}] },
+  { id:'BL-2025-041', docket:'DKT-2026-5041', step:5, site:'Panna Pit A', date:'25 Jun 2026', time:'14:20', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', departure:'05:30', arrival:'06:55', deliveredAt:'23 Jun 06:55', invoiceRef:'INV-2026-0891',
+    products:[{name:'Bulk Emulsion',cat:'BULK',qty:36,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:280,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:88,unit:'holes'}] },
+  { id:'BL-2025-040', docket:'DKT-2026-5040', step:5, site:'Itauri-Jharkua Block', date:'22 Jun 2026', time:'11:48', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', departure:'09:15', arrival:'11:05', deliveredAt:'21 Jun 11:05', invoiceRef:'INV-2026-0890',
+    products:[{name:'ANFO',cat:'BULK',qty:28,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:600,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
+];
 
-  const STAGES = ['Planned', 'In Progress', 'Delivered', 'Awaiting Signature', 'Signed', 'Submitted to ERP'];
+const STAGES = ['Planned','In Progress','Delivered','Awaiting Signature','Signed','Submitted to ERP'];
 
-  const state = {
-    screen: 'dashboard',
-    search: '',
-    statusFilter: 'all',
-    siteFilter: 'all',
-    catFilter: 'all',
-    detailId: null,
-    selectedSignId: 'BL-2025-043',
-    decl: {},
-    hasSig: {},
-    signed: {},
-    showPwd: false,
-    pwd: '',
-    pwdError: false,
-    justSigned: null
-  };
+const state = {
+  screen: 'dashboard',
+  search: '',
+  statusFilter: 'all',
+  siteFilter: 'all',
+  catFilter: 'all',
+  detailId: null,
+  selectedSignId: 'BL-2025-043',
+  decl: {},
+  hasSig: {},
+  signed: {},
+  showPwd: false,
+  pwd: '',
+  pwdError: false,
+  justSigned: null,
+};
 
-  let canvas, ctx;
+function statusMeta(step, signedOverride) {
+  if (signedOverride) return { key:'signed', label:'Signed', chipCls:'chip-green' };
+  switch(step){
+    case 0: return { key:'planned', label:'Planned', chipCls:'chip-grey' };
+    case 1: return { key:'in_progress', label:'In Progress', chipCls:'chip-amber' };
+    case 2: return { key:'delivered', label:'Delivered', chipCls:'chip-navy' };
+    case 3: return { key:'awaiting', label:'Awaiting Signature', chipCls:'chip-red' };
+    case 4: return { key:'signed', label:'Signed', chipCls:'chip-green' };
+    default: return { key:'submitted', label:'Submitted to ERP', chipCls:'chip-navy' };
+  }
+}
 
-  function statusMeta(step, signedOverride) {
-    if (signedOverride) return { key:'signed', label:'Signed', chipCls:'chip-green' };
-    switch(step){
-      case 0: return { key:'planned', label:'Planned', chipCls:'chip-grey' };
-      case 1: return { key:'in_progress', label:'In Progress', chipCls:'chip-amber' };
-      case 2: return { key:'delivered', label:'Delivered', chipCls:'chip-navy' };
-      case 3: return { key:'awaiting', label:'Awaiting Signature', chipCls:'chip-red' };
-      case 4: return { key:'signed', label:'Signed', chipCls:'chip-green' };
-      default: return { key:'submitted', label:'Submitted to ERP', chipCls:'chip-navy' };
+function buildTrack(step) {
+  const items = [];
+  const awaiting = step === 3;
+  const submitted = step === 5;
+  for (let i=0;i<6;i++){
+    let nodeState='';
+    if (submitted) nodeState='done';
+    else if (i<step) nodeState='done';
+    else if (i===step) nodeState = awaiting ? 'blocked' : 'active';
+    items.push({ klass:'step-node '+nodeState });
+    if (i<5){
+      let segState='';
+      if (submitted) segState='done';
+      else if (i<step-1) segState='done';
+      else if (i===step-1) segState = awaiting ? 'blocked' : 'done';
+      items.push({ klass:'step-seg '+segState });
     }
   }
+  return items;
+}
 
-  function buildStepTrack(step) {
-    let html = '<div class="step-track">';
-    for (let i = 0; i < 6; i++) {
-      let nodeClass = '';
-      if (i < step) nodeClass = 'done';
-      else if (i === step) nodeClass = step === 3 ? 'blocked' : 'active';
-      html += `<div class="step-node ${nodeClass}"></div>`;
-      if (i < 5) {
-        let segClass = '';
-        if (i < step - 1) segClass = 'done';
-        else if (i === step - 1) segClass = step === 3 ? 'blocked' : 'done';
-        html += `<div class="step-seg ${segClass}"></div>`;
-      }
-    }
-    html += '</div>';
-    return html;
-  }
+function stepLabelInfo(step){
+  const map = {0:'#1E3A5C',1:'#D97706',2:'#1E3A5C',3:'#DC2626',4:'#16A34A',5:'#16A34A'};
+  const m = statusMeta(step);
+  let label = m.label;
+  if (step===3) label = 'Sign needed';
+  if (step===5) label = 'Complete';
+  return { label, color: map[step] };
+}
 
-  function render() {
-    // Nav & Titles
-    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-    document.getElementById('nav-' + state.screen)?.classList.add('active');
-    
-    document.getElementById('screen-dashboard').classList.toggle('hidden', state.screen !== 'dashboard');
-    document.getElementById('screen-deliveries').classList.toggle('hidden', state.screen !== 'deliveries');
-    document.getElementById('screen-sign').classList.toggle('hidden', state.screen !== 'sign');
-
-    const titles = {
-      dashboard: ['Dashboard', 'Welcome back, Rajesh · JK Cement Works, Panna'],
-      deliveries: ['Site Deliveries', 'All deliveries to your mine sites'],
-      sign: ['Sign Dockets', 'Dockets awaiting your digital signature']
+function buildTimeline(step){
+  const awaiting = step===3;
+  const submitted = step===5;
+  return STAGES.map((label,i)=>{
+    let st;
+    if (submitted) st='done';
+    else if (i<step) st='done';
+    else if (i===step) st = awaiting ? 'blocked':'active';
+    else st='future';
+    const dotMap={done:'#16A34A',active:'#1E3A5C',blocked:'#DC2626',future:'#E3E8EF'};
+    const txtMap={done:'#16A34A',active:'#1E3A5C',blocked:'#DC2626',future:'#B0B8C4'};
+    const capMap={done:'Completed',active:'Current stage',blocked:'Action required',future:'Pending'};
+    const lineColor = (i<step||submitted) ? '#16A34A' : '#E3E8EF';
+    const ring = st==='active' ? 'box-shadow:0 0 0 3px #DCE6F2;' : (st==='blocked' ? 'box-shadow:0 0 0 3px #FEE2E2;' : '');
+    return {
+      label,
+      caption: capMap[st],
+      textStyle:`color:${txtMap[st]}`,
+      dotStyle:`width:11px;height:11px;border-radius:50%;flex-shrink:0;background:${dotMap[st]};${ring}`,
+      lineStyle:`width:2px;flex:1;min-height:14px;background:${lineColor}`,
+      st,
     };
-    document.getElementById('page-title').textContent = titles[state.screen][0];
-    document.getElementById('page-subtitle').textContent = titles[state.screen][1];
+  });
+}
 
-    const pendingAll = DELIVERIES.filter(d => d.step === 3 && !state.signed[d.id]);
-    document.getElementById('pending-count').textContent = pendingAll.length;
-    document.getElementById('badge-sign').textContent = pendingAll.length;
-    
-    if (state.screen === 'dashboard') {
-      const tb = document.getElementById('todays-deliveries');
-      tb.innerHTML = '';
-      DELIVERIES.slice(0,3).forEach(d => {
-        const meta = statusMeta(d.step, state.signed[d.id]);
-        tb.innerHTML += `
-          <div class="del-row" onclick="openDetail('${d.id}')">
-            <div>
-              <div style="font-weight:700; margin-bottom:5px;">${d.id} <span class="chip ${meta.chipCls}">${meta.label}</span></div>
-              <div style="font-size:12px; color:#6B7280;">${d.operator} · ${d.vehicle}</div>
-            </div>
-          </div>
-        `;
-      });
-
-      const act = document.getElementById('action-items');
-      act.innerHTML = '';
-      pendingAll.forEach((d, index) => {
-        const borderStyle = index < pendingAll.length - 1 ? 'border-bottom:1px solid #F5F7FA;' : '';
-        act.innerHTML += `
-          <div style="padding:14px 0; ${borderStyle}">
-            <div style="display:flex;align-items:flex-start;gap:10px">
-              <div style="width:30px;height:30px;background:#FEF2F2;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="font-size:14px;color:#DC2626">✍️</span></div>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;font-weight:700">${d.id}</div>
-                <div style="font-size:11.5px;color:#6B7280;margin-top:3px;line-height:1.5">${d.site} · ${d.products[0].name} ${d.products[0].qty} ${d.products[0].unit}<br>Delivered by ${d.operator} · ${d.date}</div>
-                <div style="font-size:10.5px;color:#DC2626;font-weight:600;margin-top:5px">Waiting signature · invoice on hold</div>
-              </div>
-            </div>
-            <button class="btn-orange btn-sm" style="width:100%; margin-top:12px; justify-content:center; padding:9px" onclick="goToSign('${d.id}')">Sign docket</button>
-          </div>
-        `;
-      });
-    }
-
-    if (state.screen === 'deliveries') {
-      renderDeliveryRows();
-      renderTabs();
-    }
-
-    if (state.screen === 'sign') {
-      renderSignScreen(pendingAll);
-    }
+function matchSearchSiteCat(d){
+  if (state.siteFilter!=='all' && d.site!==state.siteFilter) return false;
+  if (state.catFilter!=='all' && !d.products.some(p=>p.cat===state.catFilter)) return false;
+  const q = (state.search||'').trim().toLowerCase();
+  if (q){
+    const hay = (d.id+' '+d.operator).toLowerCase();
+    if (!hay.includes(q)) return false;
   }
+  return true;
+}
 
-  function renderDeliveryRows() {
-    const list = document.getElementById('delivery-list');
-    const empty = document.getElementById('empty-state');
-    let rows = '';
-    let count = 0;
+// Global Canvas references
+let _ctx, _canvas, _bound = false;
 
-    DELIVERIES.forEach(d => {
-      const meta = statusMeta(d.step, state.signed[d.id]);
-      let match = true;
-      if (state.search && !d.id.toLowerCase().includes(state.search.toLowerCase()) && !d.operator.toLowerCase().includes(state.search.toLowerCase())) match = false;
-      if (state.siteFilter !== 'all' && d.site !== state.siteFilter) match = false;
-      if (state.catFilter !== 'all' && !d.products.some(p => p.cat === state.catFilter)) match = false;
-      if (state.statusFilter !== 'all' && meta.key !== state.statusFilter) match = false;
+function setupSignaturePad() {
+  if (state.screen !== 'sign') return;
+  const c = document.getElementById('sigpad');
+  if (!c || _bound) return;
+  _bound = true;
+  const ctx = c.getContext('2d');
+  const ratio = window.devicePixelRatio||1;
+  const rect = c.getBoundingClientRect();
+  if (rect.width===0) { _bound=false; return; }
+  c.width = rect.width*ratio; c.height = rect.height*ratio;
+  ctx.scale(ratio,ratio);
+  ctx.strokeStyle='#1E3A5C'; ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round';
+  _ctx = ctx; _canvas = c;
+  let drawing=false, last=null;
+  const pos=(e)=>{ const r=c.getBoundingClientRect(); const p=e.touches?e.touches[0]:e; return {x:p.clientX-r.left,y:p.clientY-r.top}; };
+  const start=(e)=>{ drawing=true; last=pos(e); e.preventDefault(); };
+  const move=(e)=>{ 
+    if(!drawing) return; 
+    const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p;
+    const id=state.selectedSignId; 
+    if(!state.hasSig[id]) {
+      state.hasSig[id] = true;
+      render();
+    }
+    e.preventDefault(); 
+  };
+  const end=()=>{ drawing=false; };
+  c.addEventListener('mousedown',start); c.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
+  c.addEventListener('touchstart',start,{passive:false}); c.addEventListener('touchmove',move,{passive:false}); c.addEventListener('touchend',end);
+}
 
-      if (match) {
-        count++;
-        rows += `
-          <div class="del-row" onclick="openDetail('${d.id}')">
-            <div style="flex:1">
-              <div style="font-weight:700; margin-bottom:5px;">${d.id} <span class="chip ${meta.chipCls}">${meta.label}</span></div>
-              <div style="font-size:12px; color:#6B7280;">${d.site} · ${d.operator}</div>
-              <div style="font-size:11px; color:#111827; font-weight:500; margin-top:3px;">${d.products.map(p=>p.name).join(' · ')}</div>
-            </div>
-            <div style="width:150px;">${buildStepTrack(state.signed[d.id] ? 4 : d.step)}</div>
-            <div style="width:100px; text-align:right;">
-              <div style="font-size:12px; font-weight:700;">${d.date}</div>
-              <div style="font-size:11px; color:#9CA3AF;">${d.time}</div>
-            </div>
-          </div>
-        `;
-      }
-    });
+function clearCanvas(){ 
+  if(_ctx&&_canvas){ _ctx.clearRect(0,0,_canvas.width,_canvas.height); } 
+}
 
-    list.innerHTML = rows;
-    list.classList.toggle('hidden', count === 0);
-    empty.classList.toggle('hidden', count > 0);
-  }
+// Ensure global functions for inline onclicks work
+window.openDetail = (id) => { state.detailId = id; render(); };
+window.selectPending = (id) => {
+  clearCanvas();
+  if(_canvas) _bound = false;
+  state.selectedSignId = id;
+  render();
+};
 
-  function renderTabs() {
-    document.querySelectorAll('.tab-bar .tab').forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.status === state.statusFilter);
-    });
-    // Assuming accurate counts are needed, we can just recount everything
-    let counts = { all:0, in_progress:0, planned:0, awaiting:0, signed:0, submitted:0 };
-    DELIVERIES.forEach(d => {
-      if (state.siteFilter !== 'all' && d.site !== state.siteFilter) return;
-      if (state.catFilter !== 'all' && !d.products.some(p => p.cat === state.catFilter)) return;
-      if (state.search && !d.id.toLowerCase().includes(state.search.toLowerCase()) && !d.operator.toLowerCase().includes(state.search.toLowerCase())) return;
-      const meta = statusMeta(d.step, state.signed[d.id]);
-      counts.all++;
-      counts[meta.key] = (counts[meta.key] || 0) + 1;
-    });
-    Object.keys(counts).forEach(k => {
-      const el = document.getElementById('cnt-' + k);
-      if(el) el.textContent = counts[k];
-    });
-  }
+function render() {
+  const s = state;
+  const all = DELIVERIES;
+  const signedMap = s.signed;
 
-  function renderSignScreen(pendingAll) {
-    const sc = document.getElementById('sign-content');
-    if (state.justSigned) {
-      sc.innerHTML = `
-        <div class="success-banner">
-          <div class="success-icon">✓</div>
-          <div>
-            <div style="font-weight:700; color:#14532D">${state.justSigned} signed successfully</div>
-            <div style="font-size:12px; color:#15803D;">Solar Industries has been notified to proceed with invoicing.</div>
-          </div>
-        </div>
-      `;
-      state.justSigned = null;
-      setTimeout(render, 3000);
-      return;
+  const pendingAll = all.filter(d=>d.step===3 && !signedMap[d.id]);
+  const pendingCount = pendingAll.length;
+
+  let selId = s.selectedSignId;
+  if (!pendingAll.find(d=>d.id===selId)) selId = pendingAll[0] ? pendingAll[0].id : null;
+  state.selectedSignId = selId;
+  const sel = pendingAll.find(d=>d.id===selId) || null;
+
+  // Header and Navigation
+  const titleMap = { dashboard:['Dashboard','Friday, 29 June 2026'], deliveries:['Site Deliveries','All deliveries to your mine sites'], sign:['Sign Dockets','Dockets awaiting your digital signature'] };
+  const tt = titleMap[s.screen] || titleMap.dashboard;
+  
+  document.getElementById('pageTitle').innerText = tt[0];
+  document.getElementById('pageSub').innerText = tt[1];
+
+  document.getElementById('navDash').className = `nav-item ${s.screen==='dashboard'?'active':''}`;
+  document.getElementById('navDeliveries').className = `nav-item ${s.screen==='deliveries'?'active':''}`;
+  document.getElementById('navSign').className = `nav-item ${s.screen==='sign'?'active':''}`;
+
+  document.getElementById('navSignBadge').innerText = pendingCount;
+  document.getElementById('navSignBadge').style.display = pendingCount > 0 ? 'inline' : 'none';
+
+  // Toggle screens
+  document.getElementById('screen-dashboard').style.display = s.screen==='dashboard'?'flex':'none';
+  document.getElementById('screen-deliveries').style.display = s.screen==='deliveries'?'flex':'none';
+  document.getElementById('screen-sign').style.display = s.screen==='sign'?'flex':'none';
+
+  // ================= Dashboard =================
+  if (s.screen === 'dashboard') {
+    const alertBanner = document.getElementById('dashAlertBanner');
+    if (pendingCount > 0) {
+      alertBanner.style.display = 'flex';
+      document.getElementById('dashAlertTitle').innerText = `${pendingCount} delivery dockets require your signature`;
+      document.getElementById('dashAlertDesc').innerText = `Dockets delivered yesterday. Invoicing is on hold until signed.`;
+    } else {
+      alertBanner.style.display = 'none';
     }
 
-    if (pendingAll.length === 0) {
-      sc.innerHTML = `<div class="empty-state"><div class="empty-icon">✓</div><h3>All dockets signed</h3><p>You have no dockets awaiting signature.</p></div>`;
-      return;
-    }
-
-    if (!pendingAll.find(d => d.id === state.selectedSignId)) {
-      state.selectedSignId = pendingAll[0].id;
-    }
-    const sel = pendingAll.find(d => d.id === state.selectedSignId);
-
-    let rail = '<div style="display:flex; flex-direction:column; gap:10px;">';
-    pendingAll.forEach(p => {
-      rail += `
-        <div class="pend-item ${p.id === state.selectedSignId ? 'active' : ''}" onclick="selectSign('${p.id}')">
-          <div style="font-weight:700;">${p.id}</div>
-          <div style="font-size:11px; color:#6B7280; margin-top:4px;">${p.site}</div>
-        </div>
-      `;
-    });
-    rail += '</div>';
-
-    let prods = sel.products.map(p => `
-      <div class="prod-row">
-        <span class="cat-pill ${p.cat==='BULK'?'cat-bulk':'cat-ispe'}">${p.cat}</span>
-        <span style="flex:1;">${p.name}</span>
-        <span style="color:#1E3A5C;">${p.qty} ${p.unit}</span>
-      </div>`).join('');
-
-    const sigHas = state.hasSig[sel.id];
-    const declOn = state.decl[sel.id];
-    const canSign = sigHas && declOn;
-
-    let work = `
-      <div class="card workspace-card">
-        <div class="workspace-head">
-          <div><h2 style="font-size:17px; margin-bottom:5px;">${sel.id} <span class="chip chip-red">Awaiting Signature</span></h2>
-          <div style="font-size:12px; color:#9CA3AF;">Docket ${sel.docket} · Delivered ${sel.deliveredAt}</div></div>
-        </div>
-        <div class="workspace-body">
-          <div class="details-col">
-            <div style="font-size:11px; font-weight:700; color:#9CA3AF; margin-bottom:8px;">DELIVERY DETAILS</div>
-            <div class="kv-row"><span class="kv-k">Vehicle ID</span><span class="kv-v">${sel.vehicle}</span></div>
-            <div class="kv-row"><span class="kv-k">Operator</span><span class="kv-v">${sel.operator}</span></div>
-            <br>
-            <div style="font-size:11px; font-weight:700; color:#9CA3AF; margin-bottom:8px;">PRODUCTS DELIVERED</div>
-            ${prods}
+    const todayHtml = all.slice(0,3).map(d => {
+      const meta = statusMeta(d.step, signedMap[d.id]);
+      let rt = `<div class="del-row" onclick="openDetail('${d.id}')">
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:14px;font-weight:700;color:#1E3A5C">${d.id}</span><span class="chip ${meta.chipCls}">${meta.label}</span><span style="font-size:12px;color:#9CA3AF">${d.site}</span></div>
+            <div style="font-size:12px;color:#6B7280;margin-top:5px">${d.operator} · ${d.vehicle} &nbsp;·&nbsp; ${d.products.map(p=>`${p.name} ${p.qty} ${p.unit}`).join(' · ')}</div>
           </div>
-          <div class="sign-col">
-            <div style="font-size:11px; font-weight:700; color:#9CA3AF; margin-bottom:8px;">DIGITAL SIGNATURE</div>
-            <div class="sig-pad ${sigHas?'has':''}">
-              <canvas id="sigpad"></canvas>
-              ${!sigHas ? '<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; color:#B0B8C4;">Sign here</div>' : ''}
-            </div>
-            <div style="text-align:right;"><button class="link-sm" onclick="clearSignature()">Clear</button></div>
-            <div class="check-row" onclick="toggleDecl('${sel.id}')">
-              <div class="check ${declOn?'on':''}"><input type="checkbox" style="opacity:0" ${declOn?'checked':''}></div>
-              <span>I declare that the above information is true and correct.</span>
-            </div>
-            <button class="btn-orange" style="width:100%; margin-top:20px;" ${canSign?'':'disabled'} onclick="openPwd()">Sign & Confirm</button>
-          </div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:700">${d.time}</div></div>
         </div>
+      </div>`;
+      return rt;
+    }).join('');
+    document.getElementById('dashTodaysDeliveries').innerHTML = todayHtml;
+
+    const reqHtml = pendingAll.map(d => `
+      <div style="padding:14px 0;border-bottom:1px solid #F5F7FA">
+        <div style="display:flex;align-items:flex-start;gap:10px"><div style="width:30px;height:30px;background:#FEF2F2;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><i class="ti ti-signature" style="font-size:14px;color:#DC2626"></i></div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">${d.id}</div><div style="font-size:11.5px;color:#6B7280;margin-top:3px;line-height:1.5">${d.site} · ${d.products[0].name} ${d.products[0].qty} ${d.products[0].unit}<br>Delivered by ${d.operator} · ${d.date}</div><div style="font-size:10.5px;color:#DC2626;font-weight:600;margin-top:5px">Waiting 1 day · invoice on hold</div></div></div>
+        <button class="btn-orange" onclick="state.screen='sign'; state.selectedSignId='${d.id}'; render();" style="width:100%;justify-content:center;margin-top:10px;padding:8px"><i class="ti ti-signature" style="font-size:14px"></i>Sign docket</button>
       </div>
-    `;
-
-    sc.innerHTML = `<div class="sign-grid">${rail}${work}</div>`;
-    setupSignaturePad();
-  }
-
-  function setupSignaturePad() {
-    canvas = document.getElementById('sigpad');
-    if (!canvas) return;
-    ctx = canvas.getContext('2d');
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#1E3A5C';
-
-    let drawing = false, last = null;
-    const pos = (e) => {
-      const r = canvas.getBoundingClientRect();
-      const p = e.touches ? e.touches[0] : e;
-      return { x: p.clientX - r.left, y: p.clientY - r.top };
-    };
-
-    const start = (e) => { drawing = true; last = pos(e); e.preventDefault(); };
-    const move = (e) => {
-      if (!drawing) return;
-      const p = pos(e);
-      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
-      last = p;
-      state.hasSig[state.selectedSignId] = true;
-      e.preventDefault();
-      // debounce render to not disrupt drawing
-      if(!canvas.dataset.rendering) {
-        canvas.dataset.rendering = "true";
-        setTimeout(()=>{
-          const hasCls = document.querySelector('.sig-pad');
-          if(hasCls && !hasCls.classList.contains('has')) { render(); }
-          else { canvas.dataset.rendering = ""; }
-        }, 500);
-      }
-    };
-    const end = () => drawing = false;
-
-    canvas.addEventListener('mousedown', start);
-    canvas.addEventListener('mousemove', move);
-    window.addEventListener('mouseup', end);
-    canvas.addEventListener('touchstart', start, {passive:false});
-    canvas.addEventListener('touchmove', move, {passive:false});
-    canvas.addEventListener('touchend', end);
-  }
-
-  window.clearSignature = () => {
-    state.hasSig[state.selectedSignId] = false;
-    render();
-  };
-
-  window.toggleDecl = (id) => {
-    state.decl[id] = !state.decl[id];
-    render();
-  };
-
-  window.openPwd = () => {
-    document.getElementById('pwd-overlay').classList.remove('hidden');
-  };
-
-  window.goToSign = (id) => {
-    state.screen = 'sign';
-    state.selectedSignId = id;
-    render();
-  };
-
-  window.selectSign = (id) => {
-    state.selectedSignId = id;
-    render();
-  };
-
-  window.openDetail = (id) => {
-    const d = DELIVERIES.find(x => x.id === id);
-    if (!d) return;
-    const meta = statusMeta(d.step, state.signed[d.id]);
-    document.getElementById('drawer-title').textContent = d.id;
-    document.getElementById('drawer-chip').className = 'chip ' + meta.chipCls;
-    document.getElementById('drawer-chip').textContent = meta.label;
+    `).join('');
     
-    let html = `<div style="font-size:11px; font-weight:700; color:#9CA3AF; margin-bottom:14px">Status timeline</div>`;
-    STAGES.forEach((stage, i) => {
-      let st = 'future', dotColor = '#E3E8EF', lineColor = '#E3E8EF';
-      const effStep = state.signed[d.id] ? 4 : d.step;
-      if (effStep === 5 || i < effStep) { st = 'done'; dotColor = '#16A34A'; lineColor = '#16A34A'; }
-      else if (i === effStep) { st = effStep === 3 ? 'blocked' : 'active'; dotColor = effStep === 3 ? '#DC2626' : '#1E3A5C'; }
+    document.getElementById('dashRequiresAction').innerHTML = reqHtml;
+    document.getElementById('dashRequiresCount').innerText = pendingCount;
+    document.getElementById('dashRequiresActionWrapper').style.display = pendingCount > 0 ? 'block' : 'none';
+  }
 
-      html += `
-        <div style="display:flex; gap:12px;">
-          <div style="display:flex; flex-direction:column; align-items:center;">
-            <div style="width:11px; height:11px; border-radius:50%; background:${dotColor}; ${st==='active'?'box-shadow:0 0 0 3px #DCE6F2':(st==='blocked'?'box-shadow:0 0 0 3px #FEE2E2':'')}"></div>
-            <div style="width:2px; flex:1; min-height:14px; background:${lineColor};"></div>
-          </div>
-          <div style="padding-bottom:12px;">
-            <div style="font-weight:700; color:${dotColor}">${stage}</div>
+  // ================= Deliveries =================
+  if (s.screen === 'deliveries') {
+    const baseForCounts = all.filter(d=> matchSearchSiteCat(d));
+    const tabDefs = [
+      {key:'all', label:'All'},
+      {key:'in_progress', label:'In Progress'},
+      {key:'planned', label:'Planned'},
+      {key:'awaiting', label:'Awaiting Signature'},
+      {key:'signed', label:'Signed'},
+      {key:'submitted', label:'Submitted'},
+    ];
+    
+    document.getElementById('statusTabsContainer').innerHTML = tabDefs.map(t=>{
+      const count = t.key==='all' ? baseForCounts.length : baseForCounts.filter(d=>statusMeta(d.step, signedMap[d.id]).key===t.key).length;
+      const cls = s.statusFilter===t.key ? 'active':'';
+      return `<button class="tab ${cls}" onclick="state.statusFilter='${t.key}'; render();">${t.label}<span class="tab-count">${count}</span></button>`;
+    }).join('');
+
+    const btnSite = (id, val, filter) => {
+      document.getElementById(id).className = `fchip ${s.siteFilter===filter?'active':''}`;
+    };
+    btnSite('siteAll', 'all', 'all'); btnSite('siteA', 'Panna Pit A', 'Panna Pit A'); btnSite('siteB', 'Panna Pit B', 'Panna Pit B'); btnSite('siteI', 'Itauri-Jharkua Block', 'Itauri-Jharkua Block');
+
+    const btnCat = (id, filter) => {
+      document.getElementById(id).className = `fchip ${s.catFilter===filter?'active':''}`;
+    };
+    btnCat('catAll', 'all'); btnCat('catBulk', 'BULK'); btnCat('catIspe', 'IS&PE');
+
+    const rows = all.filter(d=>{
+      if (!matchSearchSiteCat(d)) return false;
+      if (s.statusFilter!=='all'){
+        if (statusMeta(d.step, signedMap[d.id]).key !== s.statusFilter) return false;
+      }
+      return true;
+    });
+
+    document.getElementById('resultLabel').innerText = `${rows.length} ${rows.length===1?'delivery':'deliveries'}`;
+    
+    document.getElementById('deliveryRowsContainer').innerHTML = rows.map(d=>{
+      const meta = statusMeta(d.step, signedMap[d.id]);
+      const sl = stepLabelInfo(signedMap[d.id]?4:d.step);
+      const trackItems = buildTrack(signedMap[d.id]?4:d.step).map(st => `<div class="${st.klass}"></div>`).join('');
+      const prodSumm = d.products.map(p=>`${p.name} ${p.qty} ${p.unit}`).join(' · ');
+
+      return `
+        <div class="del-row" onclick="openDetail('${d.id}')">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+                <span style="font-size:14.5px;font-weight:700;color:#1E3A5C;letter-spacing:-.2px">${d.id}</span>
+                <span class="chip ${meta.chipCls}">${meta.label}</span>
+                <span style="font-size:12px;color:#6B7280;display:inline-flex;align-items:center;gap:4px"><i class="ti ti-map-pin" style="font-size:13px;color:#C8D0DA"></i>${d.site}</span>
+              </div>
+              <div style="font-size:12px;color:#6B7280;margin-top:6px">${d.operator} · ${d.vehicle}</div>
+              <div style="font-size:12px;color:#374151;margin-top:3px;font-weight:500">${prodSumm}</div>
+            </div>
+            <div style="width:200px;flex-shrink:0">
+              <div class="step-track">${trackItems}</div>
+              <div style="font-size:10.5px;font-weight:700;margin-top:7px;text-align:center;color:${sl.color}">${sl.label}</div>
+            </div>
+            <div style="width:110px;flex-shrink:0;text-align:right">
+              <div style="font-size:12.5px;font-weight:700;color:#111827">${d.date}</div>
+              <div style="font-size:11.5px;color:#9CA3AF;margin-top:2px">${d.time}</div>
+            </div>
+            <i class="ti ti-chevron-right" style="font-size:18px;color:#C8D0DA;flex-shrink:0"></i>
           </div>
         </div>
       `;
-    });
-    
-    document.getElementById('drawer-content').innerHTML = `
-      <div class="card" style="padding:16px 18px; margin-bottom:10px;">${html}</div>
-      <div class="card" style="padding:16px 18px;">
+    }).join('');
+
+    document.getElementById('noRowsState').style.display = rows.length === 0 ? 'block' : 'none';
+  }
+
+  // ================= Sign =================
+  if (s.screen === 'sign') {
+    if (s.justSigned) {
+      document.getElementById('justSignedBanner').style.display = 'flex';
+      document.getElementById('justSignedText').innerText = `${s.justSigned} signed successfully`;
+    } else {
+      document.getElementById('justSignedBanner').style.display = 'none';
+    }
+
+    if (pendingCount > 0) {
+      document.getElementById('hasPendingState').style.display = 'grid';
+      document.getElementById('allDoneState').style.display = 'none';
+      document.getElementById('signRailTitle').innerText = `Awaiting your signature · ${pendingCount}`;
+      
+      document.getElementById('signPendingContainer').innerHTML = pendingAll.map(p=>`
+        <button class="pend-item ${p.id===selId?'active':''}" onclick="selectPending('${p.id}')">
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:13.5px;font-weight:700;color:#1E3A5C">${p.id}</span><i class="ti ti-clock-exclamation" style="font-size:14px;color:#DC2626"></i></div>
+          <div style="font-size:11.5px;color:#6B7280;margin-top:4px">${p.site}</div>
+          <div style="font-size:11px;color:#9CA3AF;margin-top:2px">Waiting 1 day · invoice on hold</div>
+        </button>
+      `).join('');
+
+      if (sel) {
+        document.getElementById('signWorkspaceHeader').innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px"><span style="font-size:17px;font-weight:800;color:#1E3A5C;letter-spacing:-.3px">${sel.id}</span><span class="chip chip-red"><i class="ti ti-alert-circle" style="font-size:10px"></i>Awaiting Signature</span></div>
+          <div style="font-size:12px;color:#9CA3AF;margin-top:4px">Docket ${sel.docket} · ${sel.site} · Delivered ${sel.deliveredAt}</div>
+        `;
+
+        document.getElementById('signWorkspaceKv').innerHTML = `
+          <div class="kv-row"><span class="kv-k">Vehicle ID</span><span class="kv-v">${sel.vehicle}</span></div>
+          <div class="kv-row"><span class="kv-k">Operator</span><span class="kv-v">${sel.operator}</span></div>
+          <div class="kv-row"><span class="kv-k">Shotfirer</span><span class="kv-v">${sel.shotfirer}</span></div>
+          <div class="kv-row"><span class="kv-k">Departure</span><span class="kv-v">${sel.departure}</span></div>
+          <div class="kv-row"><span class="kv-k">Site arrival</span><span class="kv-v">${sel.arrival}</span></div>
+        `;
+
+        document.getElementById('signWorkspaceProducts').innerHTML = sel.products.map(pr=>`
+          <div class="prod-row"><span class="cat-pill ${pr.cat==='BULK'?'cat-bulk':'cat-ispe'}">${pr.cat}</span><span style="flex:1;font-size:12.5px;font-weight:600;color:#111827">${pr.name}</span><span style="font-size:12.5px;font-weight:700;color:#1E3A5C">${pr.qty} ${pr.unit}</span></div>
+        `).join('');
+
+        document.getElementById('signWorkspaceServices').innerHTML = sel.services.map(sv=>`
+          <div class="prod-row"><i class="ti ti-tool" style="font-size:14px;color:#9CA3AF"></i><span style="flex:1;font-size:12.5px;font-weight:600;color:#111827">${sv.name}</span><span style="font-size:12.5px;font-weight:700;color:#1E3A5C">${sv.qty} ${sv.unit}</span></div>
+        `).join('');
+
+        document.getElementById('signLegalText').innerText = `By signing, I confirm receipt of the products and services listed above at ${sel.site} and accept the recorded quantities as accurate.`;
+
+        const decl = !!s.decl[selId];
+        const hasSig = !!s.hasSig[selId];
+        const confirmOk = decl && hasSig && !!sel;
+
+        document.getElementById('declCheck').className = decl ? 'check on' : 'check';
+        document.getElementById('declCheck').innerHTML = decl ? '<i class="ti ti-check" style="font-size:13px;color:#fff"></i>' : '';
+
+        document.getElementById('sigPadWrap').className = hasSig ? 'sig-pad has' : 'sig-pad';
+        document.getElementById('sigHint').style.display = hasSig ? 'none' : 'flex';
+
+        document.getElementById('btnOpenPwd').disabled = !confirmOk;
+        document.getElementById('gateHint').innerText = confirmOk ? 'Ready to sign' : 'Draw your signature and accept the declaration to continue';
+        
+        setupSignaturePad();
+      }
+    } else {
+      document.getElementById('hasPendingState').style.display = 'none';
+      document.getElementById('allDoneState').style.display = 'flex';
+    }
+  }
+
+  // ================= Detail Overlay =================
+  const detOverlay = document.getElementById('detailOverlay');
+  if (s.detailId) {
+    detOverlay.style.display = 'flex';
+    const d = all.find(x=>x.id === s.detailId);
+    if (d) {
+      const effStep = signedMap[d.id]?4:d.step;
+      const meta = statusMeta(effStep, signedMap[d.id]);
+      
+      document.getElementById('detailHeader').innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px;font-weight:800;color:#1E3A5C;letter-spacing:-.3px">${d.id}</span><span class="chip ${meta.chipCls}">${meta.label}</span></div>
+        <div style="font-size:12px;color:#9CA3AF;margin-top:4px">Docket ${d.docket} · ${d.site}</div>
+      `;
+
+      document.getElementById('detailTimeline').innerHTML = buildTimeline(effStep).map(t=>`
+        <div style="display:flex;gap:12px">
+          <div style="display:flex;flex-direction:column;align-items:center"><div style="${t.dotStyle}"></div><div style="${t.lineStyle}"></div></div>
+          <div style="padding-bottom:12px"><div style="font-size:12.5px;font-weight:700;${t.textStyle}">${t.label}</div><div style="font-size:11px;color:#9CA3AF;margin-top:1px">${t.caption}</div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('detailCrew').innerHTML = `
         <div class="kv-row"><span class="kv-k">Vehicle ID</span><span class="kv-v">${d.vehicle}</span></div>
         <div class="kv-row"><span class="kv-k">Operator</span><span class="kv-v">${d.operator}</span></div>
         <div class="kv-row"><span class="kv-k">Shotfirer</span><span class="kv-v">${d.shotfirer}</span></div>
-      </div>
-    `;
+        <div class="kv-row"><span class="kv-k">Site arrival</span><span class="kv-v">${d.arrival}</span></div>
+      `;
 
-    document.getElementById('detail-overlay').classList.remove('hidden');
-  };
+      document.getElementById('detailProducts').innerHTML = d.products.map(pr=>`
+        <div class="prod-row"><span class="cat-pill ${pr.cat==='BULK'?'cat-bulk':'cat-ispe'}">${pr.cat}</span><span style="flex:1;font-size:12.5px;font-weight:600">${pr.name}</span><span style="font-size:12.5px;font-weight:700;color:#1E3A5C">${pr.qty} ${pr.unit}</span></div>
+      `).join('');
 
-  // Nav clicks
-  document.querySelectorAll('[data-nav]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      state.screen = e.currentTarget.dataset.nav;
+      document.getElementById('detailServices').innerHTML = d.services.map(sv=>`
+        <div class="prod-row"><i class="ti ti-tool" style="font-size:14px;color:#9CA3AF"></i><span style="flex:1;font-size:12.5px;font-weight:600">${sv.name}</span><span style="font-size:12.5px;font-weight:700;color:#1E3A5C">${sv.qty} ${sv.unit}</span></div>
+      `).join('');
+
+      if (d.invoiceRef) {
+        document.getElementById('detailInvoice').innerHTML = `
+          <div style="background:#EEF3FA;border-radius:10px;padding:13px 15px;display:flex;align-items:center;gap:10px"><i class="ti ti-file-invoice" style="font-size:17px;color:#1E3A5C"></i><div><div style="font-size:11px;color:#6B7280">Submitted to ERP</div><div style="font-size:13px;font-weight:700;color:#1E3A5C">${d.invoiceRef}</div></div></div>
+        `;
+      } else {
+        document.getElementById('detailInvoice').innerHTML = '';
+      }
+
+      document.getElementById('detailAwaitingAction').style.display = effStep===3 ? 'flex' : 'none';
+    }
+  } else {
+    detOverlay.style.display = 'none';
+  }
+
+  // ================= Pwd Overlay =================
+  const pwdOverlay = document.getElementById('pwdOverlay');
+  if (s.showPwd) {
+    pwdOverlay.style.display = 'flex';
+    document.getElementById('pwdDocket').innerText = sel ? sel.id : '';
+    document.getElementById('pwdError').style.display = s.pwdError ? 'block' : 'none';
+    document.getElementById('inpPwd').value = s.pwd;
+  } else {
+    pwdOverlay.style.display = 'none';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+
+  // Navigation Event Listeners
+  document.getElementById('navDash').addEventListener('click', () => { state.screen='dashboard'; state.detailId=null; render(); });
+  document.getElementById('navDeliveries').addEventListener('click', () => { state.screen='deliveries'; state.detailId=null; render(); });
+  document.getElementById('navSign').addEventListener('click', () => { state.screen='sign'; state.detailId=null; render(); });
+  
+  // Dashboard Action Buttons
+  document.getElementById('btnDashSign').addEventListener('click', () => { state.screen='sign'; state.detailId=null; render(); });
+  document.getElementById('linkAllToday').addEventListener('click', () => { state.screen='deliveries'; render(); });
+  document.getElementById('linkFullSched').addEventListener('click', () => { state.screen='deliveries'; render(); });
+
+  // Deliveries Filters
+  document.getElementById('inpSearch').addEventListener('input', (e) => { state.search = e.target.value; render(); });
+  ['siteAll','siteA','siteB','siteI'].forEach(id => {
+    document.getElementById(id).addEventListener('click', (e) => {
+      const map = {'siteAll':'all', 'siteA':'Panna Pit A', 'siteB':'Panna Pit B', 'siteI':'Itauri-Jharkua Block'};
+      state.siteFilter = map[id];
+      render();
+    });
+  });
+  ['catAll','catBulk','catIspe'].forEach(id => {
+    document.getElementById(id).addEventListener('click', (e) => {
+      const map = {'catAll':'all', 'catBulk':'BULK', 'catIspe':'IS&PE'};
+      state.catFilter = map[id];
       render();
     });
   });
 
-  document.querySelectorAll('[data-action="view-deliveries"]').forEach(el => {
-    el.addEventListener('click', () => { state.screen = 'deliveries'; render(); });
-  });
-
-  // Filter clicks
-  document.querySelectorAll('.fchip[data-cat]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      document.querySelectorAll('.fchip[data-cat]').forEach(c => c.classList.remove('active'));
-      e.currentTarget.classList.add('active');
-      state.catFilter = e.currentTarget.dataset.cat;
+  // Sign Screen Events
+  document.getElementById('btnToggleDecl').addEventListener('click', (e) => {
+    if (state.selectedSignId) {
+      state.decl[state.selectedSignId] = !state.decl[state.selectedSignId];
       render();
-    });
+    }
   });
-  document.querySelectorAll('.fchip[data-site]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      document.querySelectorAll('.fchip[data-site]').forEach(c => c.classList.remove('active'));
-      e.currentTarget.classList.add('active');
-      state.siteFilter = e.currentTarget.dataset.site;
+  document.getElementById('btnClearSig').addEventListener('click', () => {
+    clearCanvas();
+    if (state.selectedSignId) {
+      state.hasSig[state.selectedSignId] = false;
       render();
-    });
+    }
   });
-  document.querySelectorAll('.tab[data-status]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      state.statusFilter = e.currentTarget.dataset.status;
-      render();
-    });
-  });
-
-  document.getElementById('search-input').addEventListener('input', (e) => {
-    state.search = e.target.value;
+  document.getElementById('btnOpenPwd').addEventListener('click', () => {
+    state.showPwd = true;
+    state.pwd = '';
+    state.pwdError = false;
     render();
   });
-
-  // Overlays
-  document.querySelector('.close-btn').addEventListener('click', () => {
-    document.getElementById('detail-overlay').classList.add('hidden');
+  document.getElementById('btnDispute').addEventListener('click', () => {
+    alert('Raise a dispute — opens a quantity-discrepancy form for ' + (state.selectedSignId || '') + '.');
   });
-  
-  document.querySelector('[data-action="pwd-cancel"]').addEventListener('click', () => {
-    document.getElementById('pwd-overlay').classList.add('hidden');
+  document.getElementById('btnDownloadSigned').addEventListener('click', () => {
+    alert('Downloading signed docket '+state.justSigned+' (PDF).');
   });
+  document.getElementById('btnGoDeliveriesFromDone').addEventListener('click', () => { state.screen='deliveries'; render(); });
 
-  document.querySelector('[data-action="pwd-confirm"]').addEventListener('click', () => {
-    const pwd = document.getElementById('pwd-input').value;
-    if(pwd.length < 4) {
-      document.getElementById('pwd-error').style.display = 'block';
-      return;
-    }
-    document.getElementById('pwd-error').style.display = 'none';
-    document.getElementById('pwd-overlay').classList.add('hidden');
+  // Pwd Modal Events
+  document.getElementById('inpPwd').addEventListener('input', (e) => { state.pwd = e.target.value; state.pwdError = false; render(); });
+  document.getElementById('btnClosePwd').addEventListener('click', () => { state.showPwd = false; render(); });
+  document.getElementById('btnConfirmSign').addEventListener('click', () => {
+    if ((state.pwd||'').length < 4) { state.pwdError = true; render(); return; }
+    clearCanvas();
+    if (_canvas) _bound = false;
     state.signed[state.selectedSignId] = true;
     state.justSigned = state.selectedSignId;
+    state.showPwd = false;
+    state.pwd = '';
     render();
   });
-
-  document.querySelectorAll('.overlay').forEach(el => {
-    el.addEventListener('click', (e) => {
-      if(e.target === el) el.classList.add('hidden');
-    });
+  document.getElementById('pwdOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'pwdOverlay') { state.showPwd = false; render(); }
   });
 
-  document.querySelector('[data-sign]')?.addEventListener('click', (e) => {
-    goToSign(e.target.dataset.sign);
+  // Detail Drawer Events
+  document.getElementById('btnCloseDetail').addEventListener('click', () => { state.detailId = null; render(); });
+  document.getElementById('detailOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'detailOverlay') { state.detailId = null; render(); }
   });
-
-  // Init
-  render();
+  document.getElementById('btnDetailToSign').addEventListener('click', () => {
+    state.screen = 'sign';
+    state.selectedSignId = state.detailId;
+    state.detailId = null;
+    render();
+  });
 });
