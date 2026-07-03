@@ -1,17 +1,17 @@
 const DELIVERIES = [
-  { id:'BL-2025-045', docket:'DKT-2026-5045', step:1, site:'Panna Pit A', date:'29 Jun 2026', time:'ETA 08:45', vehicle:'MH-12-BMD-01', operator:'Suresh Yadav', shotfirer:'Mahesh Verma', departure:'07:30', arrival:'—', deliveredAt:'in transit',
+  { id:'BL-2025-045', docket:'DKT-2026-5045', step:1, site:'Panna Pit A', date:'29 Jun 2026', time:'ETA 08:45', vehicle:'MH-12-BMD-01', operator:'Suresh Yadav', shotfirer:'Mahesh Verma', crew:['Suresh Yadav', 'Darrisivanne', 'Atam Verma'], departure:'07:30', arrival:'—', deliveredAt:'in transit',
     products:[{name:'Bulk Emulsion',cat:'BULK',qty:42,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:400,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:120,unit:'holes'}] },
-  { id:'BL-2025-046', docket:'DKT-2026-5046', step:0, site:'Panna Pit B', date:'29 Jun 2026', time:'14:00', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', departure:'—', arrival:'—', deliveredAt:'scheduled',
+  { id:'BL-2025-046', docket:'DKT-2026-5046', step:0, site:'Panna Pit B', date:'29 Jun 2026', time:'14:00', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', crew:['Ashok Kumar', 'Arun Patel'], departure:'—', arrival:'—', deliveredAt:'scheduled',
     products:[{name:'ANFO',cat:'BULK',qty:18,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:200,unit:'ea'}], services:[{name:'Stemming',qty:80,unit:'holes'}] },
-  { id:'BL-2025-043', docket:'DKT-2026-5043', step:3, site:'Panna Pit A', date:'28 Jun 2026', time:'06:45', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', departure:'05:10', arrival:'06:45', deliveredAt:'28 Jun 06:45',
-    products:[{name:'ANFO',cat:'BULK',qty:24,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:300,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:96,unit:'holes'}] },
-  { id:'BL-2025-044', docket:'DKT-2026-5044', step:3, site:'Itauri-Jharkua Block', date:'28 Jun 2026', time:'09:10', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', departure:'07:20', arrival:'09:10', deliveredAt:'28 Jun 09:10',
+  { id:'BL-2025-043', docket:'DKT-2026-5043', step:3, site:'Panna Pit A', date:'28 Jun 2026', time:'06:45', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', crew:['Ramesh Patil', 'Darrisivanne', 'Atam Verma'], departure:'05:10', arrival:'06:45', deliveredAt:'28 Jun 06:45',
+    products:[{name:'ANFO High Explosive',cat:'BULK',qty:24.0,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:300,unit:'ea'},{name:'Non-Electric Surface Connector',cat:'IS&PE',qty:45,unit:'ea'},{name:'Cast Booster (400g)',cat:'IS&PE',qty:120,unit:'ea'},{name:'Emulsion Matrix 100',cat:'BULK',qty:15.5,unit:'t'},{name:'Shock Tube Lead-in (500m)',cat:'IS&PE',qty:2,unit:'spool'}], services:[{name:'Down-the-hole charging',qty:96,unit:'holes'},{name:'Stemming & Preparation',qty:12,unit:'hrs'},{name:'Vibration Monitoring',qty:4,unit:'points'},{name:'Post-Blast Inspection',qty:1,unit:'unit'}] },
+  { id:'BL-2025-044', docket:'DKT-2026-5044', step:3, site:'Itauri-Jharkua Block', date:'28 Jun 2026', time:'09:10', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', crew:['Vikram Soni', 'Gopal Krishnan'], departure:'07:20', arrival:'09:10', deliveredAt:'28 Jun 09:10',
     products:[{name:'Bulk Emulsion',cat:'BULK',qty:15,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:500,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
-  { id:'BL-2025-042', docket:'DKT-2026-5042', step:4, site:'Panna Pit B', date:'24 Jun 2026', time:'14:32', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', departure:'12:40', arrival:'14:02', deliveredAt:'24 Jun 14:02',
+  { id:'BL-2025-042', docket:'DKT-2026-5042', step:4, site:'Panna Pit B', date:'24 Jun 2026', time:'14:32', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', crew:['Ashok Kumar', 'Arun Patel'], departure:'12:40', arrival:'14:02', deliveredAt:'24 Jun 14:02',
     products:[{name:'ANFO',cat:'BULK',qty:20,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:160,unit:'ea'}], services:[{name:'Stemming',qty:72,unit:'holes'}] },
-  { id:'BL-2025-041', docket:'DKT-2026-5041', step:5, site:'Panna Pit A', date:'25 Jun 2026', time:'14:20', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', departure:'05:30', arrival:'06:55', deliveredAt:'23 Jun 06:55', invoiceRef:'INV-2026-0891',
+  { id:'BL-2025-041', docket:'DKT-2026-5041', step:5, site:'Panna Pit A', date:'25 Jun 2026', time:'14:20', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', crew:['Ramesh Patil', 'Darrisivanne', 'Atam Verma'], departure:'05:30', arrival:'06:55', deliveredAt:'23 Jun 06:55', invoiceRef:'INV-2026-0891',
     products:[{name:'Bulk Emulsion',cat:'BULK',qty:36,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:280,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:88,unit:'holes'}] },
-  { id:'BL-2025-040', docket:'DKT-2026-5040', step:5, site:'Itauri-Jharkua Block', date:'22 Jun 2026', time:'11:48', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', departure:'09:15', arrival:'11:05', deliveredAt:'21 Jun 11:05', invoiceRef:'INV-2026-0890',
+  { id:'BL-2025-040', docket:'DKT-2026-5040', step:5, site:'Itauri-Jharkua Block', date:'22 Jun 2026', time:'11:48', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', crew:['Vikram Soni', 'Gopal Krishnan'], departure:'09:15', arrival:'11:05', deliveredAt:'21 Jun 11:05', invoiceRef:'INV-2026-0890',
     products:[{name:'ANFO',cat:'BULK',qty:28,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:600,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
 ];
 
@@ -378,42 +378,81 @@ function render() {
       const effStep = signedMap[d.id]?4:d.step;
       const meta = statusMeta(effStep, signedMap[d.id]);
       
-      document.getElementById('detailHeader').innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px;font-weight:800;color:#1E3A5C;letter-spacing:-.3px">${d.id}</span><span class="chip ${meta.chipCls}">${meta.label}</span></div>
-        <div style="font-size:12px;color:#9CA3AF;margin-top:4px">Docket ${d.docket} · ${d.site}</div>
-      `;
-
-      document.getElementById('detailTimeline').innerHTML = buildTimeline(effStep).map(t=>`
-        <div style="display:flex;gap:12px">
-          <div style="display:flex;flex-direction:column;align-items:center"><div style="${t.dotStyle}"></div><div style="${t.lineStyle}"></div></div>
-          <div style="padding-bottom:12px"><div style="font-size:12.5px;font-weight:700;${t.textStyle}">${t.label}</div><div style="font-size:11px;color:#9CA3AF;margin-top:1px">${t.caption}</div></div>
-        </div>
-      `).join('');
-
-      document.getElementById('detailCrew').innerHTML = `
-        <div class="kv-row"><span class="kv-k">Vehicle ID</span><span class="kv-v">${d.vehicle}</span></div>
-        <div class="kv-row"><span class="kv-k">Operator</span><span class="kv-v">${d.operator}</span></div>
-        <div class="kv-row"><span class="kv-k">Shotfirer</span><span class="kv-v">${d.shotfirer}</span></div>
-        <div class="kv-row"><span class="kv-k">Site arrival</span><span class="kv-v">${d.arrival}</span></div>
-      `;
-
-      document.getElementById('detailProducts').innerHTML = d.products.map(pr=>`
-        <div class="prod-row"><span class="cat-pill ${pr.cat==='BULK'?'cat-bulk':'cat-ispe'}">${pr.cat}</span><span style="flex:1;font-size:12.5px;font-weight:600">${pr.name}</span><span style="font-size:12.5px;font-weight:700;color:#1E3A5C">${pr.qty} ${pr.unit}</span></div>
-      `).join('');
-
-      document.getElementById('detailServices').innerHTML = d.services.map(sv=>`
-        <div class="prod-row"><i class="ti ti-tool" style="font-size:14px;color:#9CA3AF"></i><span style="flex:1;font-size:12.5px;font-weight:600">${sv.name}</span><span style="font-size:12.5px;font-weight:700;color:#1E3A5C">${sv.qty} ${sv.unit}</span></div>
-      `).join('');
-
-      if (d.invoiceRef) {
-        document.getElementById('detailInvoice').innerHTML = `
-          <div style="background:#EEF3FA;border-radius:10px;padding:13px 15px;display:flex;align-items:center;gap:10px"><i class="ti ti-file-invoice" style="font-size:17px;color:#1E3A5C"></i><div><div style="font-size:11px;color:#6B7280">Submitted to ERP</div><div style="font-size:13px;font-weight:700;color:#1E3A5C">${d.invoiceRef}</div></div></div>
-        `;
+      document.getElementById('detailHeaderTitle').innerText = `Delivery Docket ${d.id}`;
+      document.getElementById('detailHeaderSub').innerText = `Docket ${d.docket} · ${d.site}`;
+      
+      let badgeHtml = '';
+      if (effStep === 3) {
+        badgeHtml = `<span style="font-size:12px;font-weight:700;color:#DC2626;background:#FEF2F2;border:1px solid #FECACA;padding:6px 16px;border-radius:100px">Awaiting Signature</span>`;
       } else {
-        document.getElementById('detailInvoice').innerHTML = '';
+        badgeHtml = `<span class="chip ${meta.chipCls}" style="padding:6px 16px;font-size:12px">${meta.label}</span>`;
       }
+      document.getElementById('detailHeaderBadge').innerHTML = badgeHtml;
 
-      document.getElementById('detailAwaitingAction').style.display = effStep===3 ? 'flex' : 'none';
+      const hlTimeline = buildTimeline(effStep).map((t, idx) => {
+        const isAwaiting = t.st === 'blocked';
+        const isDone = t.st === 'done';
+        const isActive = t.st === 'active';
+        
+        let cClass = 'ht-circle';
+        let iconHtml = '';
+        if (isDone) { cClass += ' done'; iconHtml = '<i class="ti ti-check"></i>'; }
+        else if (isAwaiting) { cClass += ' active'; iconHtml = '<i class="ti ti-exclamation-circle"></i>'; }
+        else if (isActive) { cClass += ' current'; iconHtml = '<i class="ti ti-circle-dot"></i>'; }
+
+        let lineHtml = '';
+        if (idx < 5) {
+          let lineClass = 'ht-line';
+          if (idx < effStep) lineClass += ' done';
+          else if (idx === effStep - 1 && isAwaiting) lineClass += ' blocked';
+          lineHtml = `<div class="${lineClass}"></div>`;
+        }
+
+        const textColor = isAwaiting ? '#F97316' : (isDone ? '#16A34A' : (isActive ? '#111827' : '#9CA3AF'));
+        const subColor = isAwaiting ? '#F97316' : '#9CA3AF';
+        const subText = isAwaiting ? 'Action required' : (isDone ? 'Completed' : 'Pending');
+
+        return `
+          <div class="ht-item">
+            ${lineHtml}
+            <div class="${cClass}">${iconHtml}</div>
+            <div style="font-size:12px;font-weight:700;color:${textColor};margin-top:12px">${t.label}</div>
+            <div style="font-size:10.5px;font-weight:600;color:${subColor};margin-top:2px">${subText}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('detailTimelineHorizontal').innerHTML = hlTimeline;
+
+      document.getElementById('detailInfoVeh').innerText = d.vehicle;
+      document.getElementById('detailInfoOp').innerText = d.operator;
+      document.getElementById('detailInfoArr').innerText = d.arrival;
+
+      const crewHtml = [`<div class="info-row"><span class="info-k">Shotfirer</span><span class="info-v">${d.shotfirer}</span></div>`];
+      (d.crew || []).forEach(c => {
+        crewHtml.push(`<div class="info-row"><span class="info-k">Crew</span><span class="info-v">${c}</span></div>`);
+      });
+      document.getElementById('detailInfoCrew').innerHTML = crewHtml.join('');
+
+      // Build unified Products and Services rows
+      const items = [];
+      d.products.forEach(p => {
+        const pclass = p.cat === 'BULK' ? 'dt-pill-bulk' : 'dt-pill-ispe';
+        items.push(`<div class="dt-row">
+          <div><span class="dt-pill ${pclass}">${p.cat}</span></div>
+          <div class="dt-name">${p.name}</div>
+          <div class="dt-qty">${p.qty} <span class="dt-unit">${p.unit}</span></div>
+        </div>`);
+      });
+      d.services.forEach(s => {
+        items.push(`<div class="dt-row">
+          <div><span class="dt-pill dt-pill-srv">SERVICE</span></div>
+          <div class="dt-name">${s.name}</div>
+          <div class="dt-qty">${s.qty} <span class="dt-unit">${s.unit}</span></div>
+        </div>`);
+      });
+      document.getElementById('detailTableBody').innerHTML = items.join('');
+
+      document.getElementById('detailAwaitingAction').style.display = effStep===3 ? 'block' : 'none';
     }
   } else {
     detOverlay.style.display = 'none';
