@@ -451,8 +451,6 @@ function render() {
         </div>`);
       });
       document.getElementById('detailTableBody').innerHTML = items.join('');
-
-      document.getElementById('detailAwaitingAction').style.display = effStep===3 ? 'block' : 'none';
     }
   } else {
     detOverlay.style.display = 'none';
