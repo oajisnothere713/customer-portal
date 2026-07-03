@@ -3,15 +3,15 @@ const DELIVERIES = [
     products:[{name:'Bulk Emulsion',cat:'BULK',qty:42,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:400,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:120,unit:'holes'}] },
   { id:'BL-2025-046', docket:'DKT-2026-5046', step:0, site:'Panna Pit B', date:'29 Jun 2026', time:'14:00', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', crew:['Ashok Kumar', 'Arun Patel'], departure:'—', arrival:'—', deliveredAt:'scheduled',
     products:[{name:'ANFO',cat:'BULK',qty:18,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:200,unit:'ea'}], services:[{name:'Stemming',qty:80,unit:'holes'}] },
-  { id:'BL-2025-043', docket:'DKT-2026-5043', step:3, site:'Panna Pit A', date:'28 Jun 2026', time:'06:45', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', crew:['Ramesh Patil', 'Darrisivanne', 'Atam Verma'], departure:'05:10', arrival:'06:45', deliveredAt:'28 Jun 06:45',
+  { id:'BL-2025-043', docket:'DKT-2026-5043', step:3, site:'Panna Pit A', date:'28 Jun 2026', time:'06:45', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', crew:['Ramesh Patil', 'Darrisivanne', 'Atam Verma'], departure:'05:10', arrival:'06:45', deliveredAt:'28 Jun 2026',
     products:[{name:'ANFO High Explosive',cat:'BULK',qty:24.0,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:300,unit:'ea'},{name:'Non-Electric Surface Connector',cat:'IS&PE',qty:45,unit:'ea'},{name:'Cast Booster (400g)',cat:'IS&PE',qty:120,unit:'ea'},{name:'Emulsion Matrix 100',cat:'BULK',qty:15.5,unit:'t'},{name:'Shock Tube Lead-in (500m)',cat:'IS&PE',qty:2,unit:'spool'}], services:[{name:'Down-the-hole charging',qty:96,unit:'holes'},{name:'Stemming & Preparation',qty:12,unit:'hrs'},{name:'Vibration Monitoring',qty:4,unit:'points'},{name:'Post-Blast Inspection',qty:1,unit:'unit'}] },
-  { id:'BL-2025-044', docket:'DKT-2026-5044', step:3, site:'Itauri-Jharkua Block', date:'28 Jun 2026', time:'09:10', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', crew:['Vikram Soni', 'Gopal Krishnan'], departure:'07:20', arrival:'09:10', deliveredAt:'28 Jun 09:10',
+  { id:'BL-2025-044', docket:'DKT-2026-5044', step:3, site:'Itauri-Jharkua Block', date:'28 Jun 2026', time:'09:10', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', crew:['Vikram Soni', 'Gopal Krishnan'], departure:'07:20', arrival:'09:10', deliveredAt:'28 Jun 2026',
     products:[{name:'Bulk Emulsion',cat:'BULK',qty:15,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:500,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
-  { id:'BL-2025-042', docket:'DKT-2026-5042', step:4, site:'Panna Pit B', date:'24 Jun 2026', time:'14:32', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', crew:['Ashok Kumar', 'Arun Patel'], departure:'12:40', arrival:'14:02', deliveredAt:'24 Jun 14:02',
+  { id:'BL-2025-042', docket:'DKT-2026-5042', step:4, site:'Panna Pit B', date:'24 Jun 2026', time:'14:32', vehicle:'MH-12-BMD-02', operator:'Ashok Kumar', shotfirer:'Dinesh Rao', crew:['Ashok Kumar', 'Arun Patel'], departure:'12:40', arrival:'14:02', deliveredAt:'24 Jun 2026',
     products:[{name:'ANFO',cat:'BULK',qty:20,unit:'t'},{name:'Cast Booster 400 g',cat:'IS&PE',qty:160,unit:'ea'}], services:[{name:'Stemming',qty:72,unit:'holes'}] },
-  { id:'BL-2025-041', docket:'DKT-2026-5041', step:5, site:'Panna Pit A', date:'25 Jun 2026', time:'14:20', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', crew:['Ramesh Patil', 'Darrisivanne', 'Atam Verma'], departure:'05:30', arrival:'06:55', deliveredAt:'23 Jun 06:55', invoiceRef:'INV-2026-0891',
+  { id:'BL-2025-041', docket:'DKT-2026-5041', step:5, site:'Panna Pit A', date:'25 Jun 2026', time:'14:20', vehicle:'MH-12-BMD-01', operator:'Ramesh Patil', shotfirer:'Mahesh Verma', crew:['Ramesh Patil', 'Darrisivanne', 'Atam Verma'], departure:'05:30', arrival:'06:55', deliveredAt:'23 Jun 2026', invoiceRef:'INV-2026-0891',
     products:[{name:'Bulk Emulsion',cat:'BULK',qty:36,unit:'t'},{name:'Electronic Detonators',cat:'IS&PE',qty:280,unit:'ea'}], services:[{name:'Down-the-hole charging',qty:88,unit:'holes'}] },
-  { id:'BL-2025-040', docket:'DKT-2026-5040', step:5, site:'Itauri-Jharkua Block', date:'22 Jun 2026', time:'11:48', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', crew:['Vikram Soni', 'Gopal Krishnan'], departure:'09:15', arrival:'11:05', deliveredAt:'21 Jun 11:05', invoiceRef:'INV-2026-0890',
+  { id:'BL-2025-040', docket:'DKT-2026-5040', step:5, site:'Itauri-Jharkua Block', date:'22 Jun 2026', time:'11:48', vehicle:'MH-12-BMD-03', operator:'Vikram Soni', shotfirer:'Sanjay Mishra', crew:['Vikram Soni', 'Gopal Krishnan'], departure:'09:15', arrival:'11:05', deliveredAt:'21 Jun 2026', invoiceRef:'INV-2026-0890',
     products:[{name:'ANFO',cat:'BULK',qty:28,unit:'t'},{name:'Detonating Cord 10 g/m',cat:'IS&PE',qty:600,unit:'m'}], services:[{name:'Blast initiation support',qty:1,unit:'blast'}] },
 ];
 
@@ -425,12 +425,25 @@ function render() {
 
       document.getElementById('detailInfoVeh').innerText = d.vehicle;
       document.getElementById('detailInfoOp').innerText = d.operator;
+      if (effStep >= 2) {
+        document.getElementById('detailInfoDateLabel').innerText = 'Delivered Date';
+        document.getElementById('detailInfoDate').innerText = d.deliveredAt;
+      } else {
+        document.getElementById('detailInfoDateLabel').innerText = 'Delivery Date';
+        document.getElementById('detailInfoDate').innerText = d.date;
+      }
       document.getElementById('detailInfoArr').innerText = d.arrival;
 
       const crewHtml = [`<div class="info-row"><span class="info-k">Shotfirer</span><span class="info-v">${d.shotfirer}</span></div>`];
       (d.crew || []).forEach(c => {
         crewHtml.push(`<div class="info-row"><span class="info-k">Crew</span><span class="info-v">${c}</span></div>`);
       });
+      let awaitingText = '—';
+      if (effStep === 3) {
+        awaitingText = 'from 3 days';
+      }
+      crewHtml.push(`<div class="info-row"><span class="info-k">Awaiting signature</span><span class="info-v" style="color:${effStep===3?'#F97316':'inherit'}">${awaitingText}</span></div>`);
+      
       document.getElementById('detailInfoCrew').innerHTML = crewHtml.join('');
 
       // Build unified Products and Services rows
