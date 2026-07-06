@@ -7,8 +7,8 @@ button,input{font-family:inherit}
 .inp-wrap .lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;color:#9CA3AF;pointer-events:none}
 .inp-wrap .inp{padding-left:42px}
 .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;color:#9CA3AF;background:none;border:none;cursor:pointer}
-.btn-orange{background:#E8590C;color:#fff;border:none;height:48px;width:100%;border-radius:10px;font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;cursor:pointer}
-.btn-orange:hover{background:#C9480A}
+.login-btn{background:#E8590C;color:#fff;border:none;height:48px;width:100%;border-radius:10px;font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;cursor:pointer}
+.login-btn:hover{background:#C9480A}
 .link{color:#1E3A5C;font-weight:600;text-decoration:none;cursor:pointer}
 .link:hover{text-decoration:underline;text-underline-offset:2px}
 .check{width:18px;height:18px;border-radius:5px;border:2px solid #CBD5E1;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .12s;cursor:pointer}
