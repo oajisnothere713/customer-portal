@@ -111,3 +111,19 @@ input{font-family:inherit}
 .dt-name{font-size:13px;font-weight:600;color:#fff}
 .dt-qty{font-size:13.5px;font-weight:700;color:#fff;text-align:right}
 .dt-unit{font-size:11px;color:#9CA3AF;font-weight:500}
+
+/* skeletons */
+.skeleton {
+  background: #F1F5FA;
+  background: linear-gradient(90deg, #F1F5FA 25%, #E8EDF3 50%, #F1F5FA 75%);
+  background-size: 200% 100%;
+  animation: skel 1.5s infinite linear;
+  border-radius: 6px;
+}
+.skeleton-text {
+  height: 14px;
+}
+@keyframes skel {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

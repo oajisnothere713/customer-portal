@@ -286,7 +286,8 @@ export default function Dashboard() {
     return `${months[d.getMonth()]} ${d.getFullYear()}`;
   });
   
-  const deliveriesTodayCount = deliveries.filter(d => d.date === todayStr).length;
+  const deliveriesToday = deliveries.filter(d => d.date === todayStr);
+  const deliveriesTodayCount = deliveriesToday.length;
   const deliveriesThisMonthCount = deliveries.filter(d => d.date && d.date.includes(currentMonthStr)).length;
 
   const todayStart = new Date(now);
@@ -432,19 +433,19 @@ export default function Dashboard() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '14px' }}>
             <div className="card" style={{ padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}><div style={{ width: '36px', height: '36px', background: '#EEF3FA', borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="ti ti-truck-delivery" style={{ fontSize: '18px', color: '#1E3A5C' }}></i></div><span style={{ fontSize: '10.5px', fontWeight: 600, color: '#16A34A', background: '#F0FDF4', padding: '3px 9px', borderRadius: '6px' }}>Today</span></div>
-              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>{deliveriesTodayCount}</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Deliveries today</div>
+              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>{loading ? <div className="skeleton" style={{ width: '32px', height: '30px' }}></div> : deliveriesTodayCount}</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Deliveries today</div>
             </div>
             <div className="card" style={{ padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}><div style={{ width: '36px', height: '36px', background: '#EEF3FA', borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="ti ti-calendar-month" style={{ fontSize: '18px', color: '#1E3A5C' }}></i></div><span style={{ fontSize: '10.5px', fontWeight: 600, color: '#6B7280', background: '#F3F6FA', padding: '3px 9px', borderRadius: '6px' }}>{currentMonthStr}</span></div>
-              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>{deliveriesThisMonthCount}</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Deliveries this month</div>
+              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>{loading ? <div className="skeleton" style={{ width: '32px', height: '30px' }}></div> : deliveriesThisMonthCount}</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Deliveries this month</div>
             </div>
             <div className="card" style={{ padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}><div style={{ width: '36px', height: '36px', background: '#EEF3FA', borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="ti ti-file-invoice" style={{ fontSize: '18px', color: '#1E3A5C' }}></i></div><span style={{ fontSize: '10.5px', fontWeight: 600, color: '#6B7280', background: '#F3F6FA', padding: '3px 9px', borderRadius: '6px' }}>{currentMonthStr}</span></div>
-              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>₹38.4L</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Invoiced this month</div>
+              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>{loading ? <div className="skeleton" style={{ width: '90px', height: '30px' }}></div> : '₹38.4L'}</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Invoiced this month</div>
             </div>
             <div className="card" style={{ padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}><div style={{ width: '36px', height: '36px', background: '#EEF3FA', borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="ti ti-chart-bar" style={{ fontSize: '18px', color: '#1E3A5C' }}></i></div><span style={{ fontSize: '10.5px', fontWeight: 600, color: '#6B7280', background: '#F3F6FA', padding: '3px 9px', borderRadius: '6px' }}>YTD</span></div>
-              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>64%</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Annual contract utilised</div>
+              <div style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-.6px', lineHeight: 1 }}>{loading ? <div className="skeleton" style={{ width: '70px', height: '30px' }}></div> : '64%'}</div><div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>Annual contract utilised</div>
             </div>
           </div>
 
@@ -461,9 +462,9 @@ export default function Dashboard() {
                       <SkeletonRow />
                       <SkeletonRow />
                     </div>
-                  ) : deliveries.slice(0, 3).length === 0 ? (
+                  ) : deliveriesToday.slice(0, 3).length === 0 ? (
                     <div style={{ padding: '30px 0', fontSize: '13px', color: '#6B7280', textAlign: 'center' }}>No deliveries today.</div>
-                  ) : deliveries.slice(0, 3).map(d => {
+                  ) : deliveriesToday.slice(0, 3).map(d => {
                     const meta = statusMeta(d.step, signed[d.id]);
                     return (
                       <div key={d.id} className="del-row" onClick={() => setDetailId(d.id)}>
