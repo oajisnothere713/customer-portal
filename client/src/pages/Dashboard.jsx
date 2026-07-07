@@ -4,7 +4,7 @@ import '../styles/dashboard.css';
 const STAGES = ['Planned', 'In Progress', 'Delivered', 'Awaiting Signature', 'Signed', 'Submitted to ERP'];
 
 function statusMeta(step, isSigned) {
-  if (isSigned) return { key: 'signed', label: 'Signed', chipCls: 'chip-green' };
+  if (isSigned && step >= 3) return { key: 'signed', label: 'Signed', chipCls: 'chip-green' };
   switch (step) {
     case 0: return { key: 'planned', label: 'Planned', chipCls: 'chip-grey' };
     case 1: return { key: 'in_progress', label: 'In Progress', chipCls: 'chip-amber' };
@@ -17,19 +17,17 @@ function statusMeta(step, isSigned) {
 
 function buildTrack(step) {
   const items = [];
-  const awaiting = step === 3;
   const submitted = step === 5;
   for (let i = 0; i < 6; i++) {
     let nodeState = '';
     if (submitted) nodeState = 'done';
     else if (i < step) nodeState = 'done';
-    else if (i === step) nodeState = awaiting ? 'blocked' : 'active';
+    else if (i === step) nodeState = 'active';
     items.push({ klass: 'step-node ' + nodeState });
     if (i < 5) {
       let segState = '';
       if (submitted) segState = 'done';
-      else if (i < step - 1) segState = 'done';
-      else if (i === step - 1) segState = awaiting ? 'blocked' : 'done';
+      else if (i < step) segState = 'done';
       items.push({ klass: 'step-seg ' + segState });
     }
   }
@@ -46,19 +44,18 @@ function stepLabelInfo(step) {
 }
 
 function buildTimeline(step) {
-  const awaiting = step === 3;
   const submitted = step === 5;
   return STAGES.map((label, i) => {
     let st;
     if (submitted) st = 'done';
     else if (i < step) st = 'done';
-    else if (i === step) st = awaiting ? 'blocked' : 'active';
+    else if (i === step) st = 'active';
     else st = 'future';
-    const dotMap = { done: '#16A34A', active: '#1E3A5C', blocked: '#DC2626', future: '#E3E8EF' };
-    const txtMap = { done: '#16A34A', active: '#1E3A5C', blocked: '#DC2626', future: '#B0B8C4' };
-    const capMap = { done: 'Completed', active: 'Current stage', blocked: 'Action required', future: 'Pending' };
+    const dotMap = { done: '#16A34A', active: '#1E3A5C', future: '#E3E8EF' };
+    const txtMap = { done: '#16A34A', active: '#1E3A5C', future: '#B0B8C4' };
+    const capMap = { done: 'Completed', active: 'Pending', future: 'Pending' };
     const lineColor = (i < step || submitted) ? '#16A34A' : '#E3E8EF';
-    const ring = st === 'active' ? 'box-shadow:0 0 0 3px #DCE6F2;' : (st === 'blocked' ? 'box-shadow:0 0 0 3px #FEE2E2;' : '');
+    const ring = st === 'active' ? 'box-shadow:0 0 0 3px #DCE6F2;' : '';
     return {
       label,
       caption: capMap[st],
@@ -144,7 +141,7 @@ export default function Dashboard() {
     return true;
   };
 
-  const pendingAll = deliveries.filter(d => d.step === 3 && !signed[d.id]);
+  const pendingAll = deliveries.filter(d => d.step < 4 && !signed[d.id]);
   const pendingCount = pendingAll.length;
 
   let selId = selectedSignId;
@@ -186,7 +183,7 @@ export default function Dashboard() {
       if (res.ok) {
         clearCanvas();
         const updatedDeliveries = deliveries.map(d => {
-          if (d.id === selectedSignId) return { ...d, step: 4 };
+          if (d.id === selectedSignId) return { ...d, step: d.step >= 3 ? 4 : d.step };
           return d;
         });
         setDeliveries(updatedDeliveries);
@@ -325,9 +322,9 @@ export default function Dashboard() {
     return true;
   });
 
-  const detailData = detailId ? deliveries.find(x => x.id === detailId) : null;
-  const detailEffStep = detailData ? (signed[detailData.id] ? 4 : detailData.step) : 0;
-  const detailMeta = detailData ? statusMeta(detailEffStep, signed[detailData.id]) : {};
+  const detailData = deliveries.find(d => d.id === detailId);
+  const detailEffStep = detailData ? (signed[detailData.id] && detailData.step >= 3 ? 4 : detailData.step) : 0;
+  const detailMeta = detailData ? statusMeta(detailData.step, signed[detailData.id]) : {};
 
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', width: '100%' }}>
@@ -731,8 +728,10 @@ export default function Dashboard() {
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '14px', fontSize: '11px', color: '#9CA3AF' }}><i className="ti ti-clock" style={{ fontSize: '13px' }}></i>Timestamp will be recorded as 29 Jun 2026, 10:24 IST</div>
 
-                      <button className="btn-orange" disabled={!decl[selId] || !hasSig[selId]} onClick={() => setShowPwd(true)} style={{ width: '100%', justifyContent: 'center', padding: '11px', marginTop: '14px', fontSize: '13.5px' }}><i className="ti ti-writing-sign" style={{ fontSize: '16px' }}></i>Sign &amp; Confirm</button>
-                      <div style={{ fontSize: '10.5px', color: '#9CA3AF', textAlign: 'center', marginTop: '8px' }}>{decl[selId] && hasSig[selId] ? 'Ready to sign' : 'Draw your signature and accept the declaration to continue'}</div>
+                      <button className="btn-orange" disabled={!decl[selId] || !hasSig[selId] || sel.step < 3} onClick={() => setShowPwd(true)} style={{ width: '100%', justifyContent: 'center', padding: '11px', marginTop: '14px', fontSize: '13.5px', opacity: sel.step < 3 ? 0.6 : 1 }}><i className="ti ti-writing-sign" style={{ fontSize: '16px' }}></i>Sign &amp; Confirm</button>
+                      <div style={{ fontSize: '10.5px', color: '#9CA3AF', textAlign: 'center', marginTop: '8px' }}>
+                        {sel.step < 3 ? 'Cannot sign until docket is submitted' : (decl[selId] && hasSig[selId] ? 'Ready to sign' : 'Draw your signature and accept the declaration to continue')}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -773,20 +772,18 @@ export default function Dashboard() {
 
             <div className="ht-container">
               {buildTimeline(detailEffStep).map((t, idx) => {
-                const isAwaiting = t.st === 'blocked';
                 const isDone = t.st === 'done';
                 const isActive = t.st === 'active';
-                const textColor = isAwaiting ? '#F97316' : (isDone ? '#16A34A' : (isActive ? '#111827' : '#9CA3AF'));
-                const subColor = isAwaiting ? '#F97316' : '#9CA3AF';
-                const subText = isAwaiting ? 'Action required' : (isDone ? 'Completed' : 'Pending');
+                const textColor = isDone ? '#16A34A' : (isActive ? '#111827' : '#9CA3AF');
+                const subColor = '#9CA3AF';
+                const subText = isDone ? 'Completed' : 'Pending';
                 return (
                   <div key={idx} className="ht-item">
                     {idx < 5 && (
-                      <div className={`ht-line ${idx < detailEffStep ? 'done' : ''} ${idx === detailEffStep - 1 && isAwaiting ? 'blocked' : ''}`}></div>
+                      <div className={`ht-line ${idx < detailEffStep ? 'done' : ''}`}></div>
                     )}
-                    <div className={`ht-circle ${isDone ? 'done' : ''} ${isAwaiting ? 'active' : ''} ${isActive ? 'current' : ''}`}>
+                    <div className={`ht-circle ${isDone ? 'done' : ''} ${isActive ? 'current' : ''}`}>
                       {isDone && <i className="ti ti-check"></i>}
-                      {isAwaiting && <i className="ti ti-exclamation-circle"></i>}
                       {isActive && <i className="ti ti-circle-dot"></i>}
                     </div>
                     <div style={{ fontSize: '12px', fontWeight: 700, color: textColor, marginTop: '12px' }}>{t.label}</div>
