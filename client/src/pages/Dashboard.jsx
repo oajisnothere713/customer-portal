@@ -91,6 +91,7 @@ export default function Dashboard() {
   const [signed, setSigned] = useState({});
   const [hasSig, setHasSig] = useState({});
   const [decl, setDecl] = useState({});
+  const [signerNames, setSignerNames] = useState({});
   const [showPwd, setShowPwd] = useState(false);
   const [pwd, setPwd] = useState('');
   const [pwdError, setPwdError] = useState(false);
@@ -170,12 +171,28 @@ export default function Dashboard() {
   const handleSignConfirm = async () => {
     if (pwd.length < 4) { setPwdError(true); return; }
     
+    const dbName = sel?.signatureData?.signedBy;
+    const inputName = signerNames[selId] !== undefined ? signerNames[selId] : (dbName || '');
+    
+    if (!inputName.trim()) {
+      alert("Please enter the name of the person signing.");
+      return;
+    }
+    
+    if (dbName && dbName !== inputName) {
+      if (!window.confirm(`Signed By is already recorded as "${dbName}". Do you want to update it to "${inputName}"?`)) {
+        setShowPwd(false);
+        setPwd('');
+        return;
+      }
+    }
+    
     try {
       const res = await fetch(`/api/deliveries/${selectedSignId}/sign`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          signedBy: 'Rajesh Sharma',
+          signedBy: inputName,
           designation: 'Site Manager'
         })
       });
@@ -707,8 +724,11 @@ export default function Dashboard() {
                       <div style={{ background: '#F1F5FA', borderRadius: '10px', padding: '12px 14px', fontSize: '12px', color: '#475569', lineHeight: 1.5, marginBottom: '16px' }}>By signing, I confirm receipt of the products and services listed above at {sel.site} and accept the recorded quantities as accurate.</div>
 
                       <div style={{ display: 'flex', gap: '14px', marginBottom: '16px' }}>
-                        <div style={{ flex: 1 }}><div style={{ fontSize: '10.5px', color: '#9CA3AF', fontWeight: 600, marginBottom: '4px' }}>Signing as</div><div style={{ fontSize: '13px', fontWeight: 700, color: '#111827' }}>Rajesh Sharma</div></div>
-                        <div style={{ flex: 1 }}><div style={{ fontSize: '10.5px', color: '#9CA3AF', fontWeight: 600, marginBottom: '4px' }}>Designation</div><div style={{ fontSize: '13px', fontWeight: 700, color: '#111827' }}>Site Manager</div></div>
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontSize: '10.5px', color: '#9CA3AF', fontWeight: 600, marginBottom: '4px' }}>Signing as</div>
+                          <input className="inp" placeholder="Signed by name" style={{ height: '32px', fontSize: '13px', fontWeight: 700 }} value={signerNames[selId] !== undefined ? signerNames[selId] : (sel.signatureData?.signedBy || '')} onChange={e => setSignerNames({...signerNames, [selId]: e.target.value})} />
+                        </div>
+                        <div style={{ flex: 1 }}><div style={{ fontSize: '10.5px', color: '#9CA3AF', fontWeight: 600, marginBottom: '4px' }}>Designation</div><div style={{ fontSize: '13px', fontWeight: 700, color: '#111827', marginTop: '8px' }}>Site Manager</div></div>
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}><span style={{ fontSize: '11px', fontWeight: 600, color: '#6B7280' }}>Draw your signature below</span><button className="link-sm" onClick={clearCanvas}><i className="ti ti-eraser" style={{ fontSize: '13px' }}></i>Clear</button></div>
