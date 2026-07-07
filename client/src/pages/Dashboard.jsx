@@ -70,8 +70,19 @@ function buildTimeline(step) {
   });
 }
 
+const SkeletonRow = () => (
+  <div style={{ padding: '16px 0', borderBottom: '1px solid #F5F7FA', display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+    <div className="skeleton" style={{ width: '40px', height: '40px', borderRadius: '8px', flexShrink: 0 }}></div>
+    <div style={{ flex: 1 }}>
+      <div className="skeleton skeleton-text" style={{ width: '150px' }}></div>
+      <div className="skeleton skeleton-text" style={{ width: '60%', height: '11px', marginTop: '10px' }}></div>
+    </div>
+  </div>
+);
+
 export default function Dashboard() {
   const [deliveries, setDeliveries] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [screen, setScreen] = useState('dashboard');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -114,6 +125,8 @@ export default function Dashboard() {
         }
       } catch (e) {
         console.error('Failed to fetch deliveries:', e);
+      } finally {
+        setLoading(false);
       }
     };
     fetchDeliveries();
@@ -422,7 +435,14 @@ export default function Dashboard() {
                   <a className="link-sm" style={{ cursor: 'pointer' }} onClick={() => setScreen('deliveries')}>View all <i className="ti ti-arrow-right" style={{ fontSize: '12px' }}></i></a>
                 </div>
                 <div>
-                  {deliveries.slice(0, 3).map(d => {
+                  {loading ? (
+                    <div style={{ padding: '0 20px' }}>
+                      <SkeletonRow />
+                      <SkeletonRow />
+                    </div>
+                  ) : deliveries.slice(0, 3).length === 0 ? (
+                    <div style={{ padding: '30px 0', fontSize: '13px', color: '#6B7280', textAlign: 'center' }}>No deliveries today.</div>
+                  ) : deliveries.slice(0, 3).map(d => {
                     const meta = statusMeta(d.step, signed[d.id]);
                     return (
                       <div key={d.id} className="del-row" onClick={() => setDetailId(d.id)}>
@@ -442,7 +462,13 @@ export default function Dashboard() {
               <div className="card">
                 <div className="card-head"><div className="card-title"><i className="ti ti-calendar-week" style={{ fontSize: '17px', color: '#1E3A5C' }}></i>Upcoming this week</div><a className="link-sm" style={{ cursor: 'pointer' }} onClick={() => setScreen('deliveries')}>Full schedule <i className="ti ti-arrow-right" style={{ fontSize: '12px' }}></i></a></div>
                 <div style={{ padding: '6px 20px 14px' }}>
-                  {upcomingList.length === 0 ? (
+                  {loading ? (
+                    <div style={{ padding: '0 20px' }}>
+                      <SkeletonRow />
+                      <SkeletonRow />
+                      <SkeletonRow />
+                    </div>
+                  ) : upcomingList.length === 0 ? (
                     <div style={{ padding: '30px 0', fontSize: '13px', color: '#6B7280', textAlign: 'center' }}>No upcoming deliveries scheduled for this week.</div>
                   ) : upcomingList.map((group, idx) => (
                     <div key={group.dateStr} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '13px 0', borderBottom: idx < upcomingList.length - 1 ? '1px solid #F5F7FA' : 'none' }}>
@@ -464,10 +490,15 @@ export default function Dashboard() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div className="card" style={{ border: '1.5px solid #FECACA', display: pendingCount > 0 ? 'block' : 'none' }}>
-                <div style={{ padding: '14px 18px', borderBottom: '1px solid #FEF2F2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><i className="ti ti-alert-circle" style={{ fontSize: '17px', color: '#DC2626' }}></i><span style={{ fontSize: '13.5px', fontWeight: 700 }}>Requires your action</span></div><span style={{ fontSize: '10.5px', fontWeight: 700, background: '#DC2626', color: '#fff', padding: '2px 8px', borderRadius: '100px' }}>{pendingCount}</span></div>
+              <div className="card" style={{ border: '1.5px solid #FECACA', display: (loading || pendingCount > 0) ? 'block' : 'none' }}>
+                <div style={{ padding: '14px 18px', borderBottom: '1px solid #FEF2F2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><i className="ti ti-alert-circle" style={{ fontSize: '17px', color: '#DC2626' }}></i><span style={{ fontSize: '13.5px', fontWeight: 700 }}>Requires your action</span></div><span style={{ fontSize: '10.5px', fontWeight: 700, background: '#DC2626', color: '#fff', padding: '2px 8px', borderRadius: '100px', display: loading ? 'none' : 'inline-block' }}>{pendingCount}</span></div>
                 <div style={{ padding: '4px 18px 16px' }}>
-                  {pendingAll.map(d => (
+                  {loading ? (
+                    <div style={{ padding: '0 20px' }}>
+                      <SkeletonRow />
+                      <SkeletonRow />
+                    </div>
+                  ) : pendingAll.map(d => (
                     <div key={d.id} style={{ padding: '14px 0', borderBottom: '1px solid #F5F7FA' }}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}><div style={{ width: '30px', height: '30px', background: '#FEF2F2', borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '1px' }}><i className="ti ti-signature" style={{ fontSize: '14px', color: '#DC2626' }}></i></div><div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13px', fontWeight: 700 }}>{d.id}</div><div style={{ fontSize: '11.5px', color: '#6B7280', marginTop: '3px', lineHeight: 1.5 }}>{d.site} · {d.products && d.products.length > 0 ? `${d.products[0].name} ${d.products[0].qty} ${d.products[0].unit}` : 'No products'}<br/>Delivered by {d.operator} · {d.date}</div><div style={{ fontSize: '10.5px', color: '#DC2626', fontWeight: 600, marginTop: '5px' }}>Waiting 1 day · invoice on hold</div></div></div>
                       <button className="btn-orange" onClick={() => { setScreen('sign'); setSelectedSignId(d.id); }} style={{ width: '100%', justifyContent: 'center', marginTop: '10px', padding: '8px' }}><i className="ti ti-signature" style={{ fontSize: '14px' }}></i>Sign docket</button>
@@ -547,7 +578,16 @@ export default function Dashboard() {
             <div style={{ fontSize: '12px', color: '#9CA3AF', fontWeight: 600, marginBottom: '12px' }}>{rows.length} {rows.length === 1 ? 'delivery' : 'deliveries'}</div>
             <div className="card" style={{ overflow: 'hidden' }}>
               <div>
-                {rows.map(d => {
+                {loading ? (
+                  <div style={{ padding: '0 20px' }}>
+                    <SkeletonRow />
+                    <SkeletonRow />
+                    <SkeletonRow />
+                    <SkeletonRow />
+                  </div>
+                ) : rows.length === 0 ? (
+                  <div style={{ padding: '40px 0', fontSize: '13.5px', color: '#6B7280', textAlign: 'center' }}>No deliveries match your filters.</div>
+                ) : rows.map(d => {
                   const meta = statusMeta(d.step, signed[d.id]);
                   const sl = stepLabelInfo(signed[d.id] ? 4 : d.step);
                   const trackItems = buildTrack(signed[d.id] ? 4 : d.step);
@@ -601,7 +641,20 @@ export default function Dashboard() {
             </div>
           )}
 
-          {pendingCount > 0 ? (
+          {loading ? (
+            <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '20px', alignItems: 'start' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <SkeletonRow />
+                <SkeletonRow />
+              </div>
+              <div className="card" style={{ padding: '30px 40px' }}>
+                <div className="skeleton" style={{ width: '200px', height: '20px', marginBottom: '40px', borderRadius: '4px' }}></div>
+                <SkeletonRow />
+                <SkeletonRow />
+                <SkeletonRow />
+              </div>
+            </div>
+          ) : pendingCount > 0 ? (
             <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '20px', alignItems: 'start' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ fontSize: '11px', fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '.6px', padding: '0 2px 2px' }}>Awaiting your signature · {pendingCount}</div>
