@@ -291,16 +291,23 @@ export default function Dashboard() {
 
   const todayStart = new Date(now);
   todayStart.setHours(0,0,0,0);
-  const nextWeekDate = new Date(todayStart);
-  nextWeekDate.setDate(todayStart.getDate() + 7);
+  const dayOfWeek = todayStart.getDay();
+  
+  const daysSinceMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+  const startOfWeek = new Date(todayStart);
+  startOfWeek.setDate(todayStart.getDate() - daysSinceMonday);
+  
+  const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
+  const endOfWeek = new Date(todayStart);
+  endOfWeek.setDate(todayStart.getDate() + daysUntilSunday);
 
   const upcomingGroups = {};
   deliveries.forEach(d => {
     if (!d.date) return;
     const dDate = new Date(d.date);
     dDate.setHours(0,0,0,0);
-    // Include today and next 7 days, but only deliveries not yet delivered (step < 2)
-    if (dDate >= todayStart && dDate <= nextWeekDate && d.step < 2) {
+    
+    if (dDate >= startOfWeek && dDate <= endOfWeek && d.step < 4 && !signed[d.id]) {
       if (!upcomingGroups[d.date]) upcomingGroups[d.date] = [];
       upcomingGroups[d.date].push(d);
     }
