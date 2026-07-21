@@ -1,33 +1,38 @@
 import { useState, useEffect, useRef } from 'react';
 import '../styles/dashboard.css';
 
-const STAGES = ['Planned', 'In Progress', 'Delivered', 'Awaiting Signature', 'Signed', 'Submitted to ERP'];
+const STAGES = ['Planned', 'In Progress', 'Delivered', 'Signed', 'Submitted to ERP'];
+
+function getVisualStep(step) {
+  if (step >= 2) return step + 1; 
+  return step;
+}
 
 function statusMeta(step, isSigned) {
-  if (isSigned && step >= 3) return { key: 'signed', label: 'Signed', chipCls: 'chip-green' };
+  if (isSigned && step === 2) return { key: 'signed', label: 'Signed', chipCls: 'chip-green' };
   switch (step) {
     case 0: return { key: 'planned', label: 'Planned', chipCls: 'chip-grey' };
     case 1: return { key: 'in_progress', label: 'In Progress', chipCls: 'chip-amber' };
     case 2: return { key: 'delivered', label: 'Delivered', chipCls: 'chip-navy' };
-    case 3: return { key: 'awaiting', label: 'Awaiting Signature', chipCls: 'chip-red' };
-    case 4: return { key: 'signed', label: 'Signed', chipCls: 'chip-green' };
+    case 3: return { key: 'signed', label: 'Signed', chipCls: 'chip-green' };
     default: return { key: 'submitted', label: 'Submitted to ERP', chipCls: 'chip-navy' };
   }
 }
 
 function buildTrack(step) {
+  const vStep = getVisualStep(step);
   const items = [];
-  const submitted = step === 5;
-  for (let i = 0; i < 6; i++) {
+  const submitted = vStep === 5;
+  for (let i = 0; i < 5; i++) {
     let nodeState = '';
     if (submitted) nodeState = 'done';
-    else if (i < step) nodeState = 'done';
-    else if (i === step) nodeState = 'active';
+    else if (i < vStep) nodeState = 'done';
+    else if (i === vStep) nodeState = 'active';
     items.push({ klass: 'step-node ' + nodeState });
-    if (i < 5) {
+    if (i < 4) {
       let segState = '';
       if (submitted) segState = 'done';
-      else if (i < step) segState = 'done';
+      else if (i < vStep) segState = 'done';
       items.push({ klass: 'step-seg ' + segState });
     }
   }
@@ -35,26 +40,27 @@ function buildTrack(step) {
 }
 
 function stepLabelInfo(step) {
-  const map = { 0: '#1E3A5C', 1: '#D97706', 2: '#1E3A5C', 3: '#DC2626', 4: '#16A34A', 5: '#16A34A' };
+  const vStep = getVisualStep(step);
+  const map = { 0: '#1E3A5C', 1: '#D97706', 2: '#1E3A5C', 3: '#16A34A', 4: '#16A34A' };
   const m = statusMeta(step);
   let label = m.label;
-  if (step === 3) label = 'Sign needed';
-  if (step === 5) label = 'Complete';
-  return { label, color: map[step] };
+  if (vStep === 5) label = 'Complete';
+  return { label, color: map[vStep] };
 }
 
 function buildTimeline(step) {
-  const submitted = step === 5;
+  const vStep = getVisualStep(step);
+  const submitted = vStep === 5;
   return STAGES.map((label, i) => {
     let st;
     if (submitted) st = 'done';
-    else if (i < step) st = 'done';
-    else if (i === step) st = 'active';
+    else if (i < vStep) st = 'done';
+    else if (i === vStep) st = 'active';
     else st = 'future';
     const dotMap = { done: '#16A34A', active: '#1E3A5C', future: '#E3E8EF' };
     const txtMap = { done: '#16A34A', active: '#1E3A5C', future: '#B0B8C4' };
     const capMap = { done: 'Completed', active: 'Pending', future: 'Pending' };
-    const lineColor = (i < step || submitted) ? '#16A34A' : '#E3E8EF';
+    const lineColor = (i < vStep || submitted) ? '#16A34A' : '#E3E8EF';
     const ring = st === 'active' ? 'box-shadow:0 0 0 3px #DCE6F2;' : '';
     return {
       label,
@@ -142,7 +148,7 @@ export default function Dashboard() {
     return true;
   };
 
-  const pendingAll = deliveries.filter(d => d.step < 4 && !signed[d.id]);
+  const pendingAll = deliveries.filter(d => d.step < 3 && !signed[d.id]);
   const pendingCount = pendingAll.length;
 
   let selId = selectedSignId;
@@ -200,7 +206,7 @@ export default function Dashboard() {
       if (res.ok) {
         clearCanvas();
         const updatedDeliveries = deliveries.map(d => {
-          if (d.id === selectedSignId) return { ...d, step: d.step >= 3 ? 4 : d.step };
+          if (d.id === selectedSignId) return { ...d, step: 3 };
           return d;
         });
         setDeliveries(updatedDeliveries);
@@ -308,7 +314,7 @@ export default function Dashboard() {
     const dDate = new Date(d.date);
     dDate.setHours(0,0,0,0);
     
-    if (dDate >= startOfWeek && dDate <= endOfWeek && d.step < 4 && !signed[d.id]) {
+    if (dDate >= startOfWeek && dDate <= endOfWeek && d.step < 3 && !signed[d.id]) {
       if (!upcomingGroups[d.date]) upcomingGroups[d.date] = [];
       upcomingGroups[d.date].push(d);
     }
@@ -348,8 +354,8 @@ export default function Dashboard() {
   });
 
   const detailData = deliveries.find(d => d.id === detailId);
-  const detailEffStep = detailData ? (signed[detailData.id] && detailData.step >= 3 ? 4 : detailData.step) : 0;
-  const detailMeta = detailData ? statusMeta(detailData.step, signed[detailData.id]) : {};
+  const detailEffStep = detailData ? (signed[detailData.id] && detailData.step === 2 ? 3 : detailData.step) : 0;
+  const detailMeta = detailData ? statusMeta(detailEffStep, signed[detailData.id]) : {};
 
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', width: '100%' }}>
@@ -471,7 +477,6 @@ export default function Dashboard() {
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}><span style={{ fontSize: '14px', fontWeight: 700, color: '#1E3A5C' }}>{d.id}</span><span className={`chip ${meta.chipCls}`}>{meta.label}</span><span style={{ fontSize: '12px', color: '#9CA3AF' }}>{d.site}</span></div>
-                            <div style={{ fontSize: '12px', color: '#6B7280', marginTop: '5px' }}>{d.operator} · {d.vehicle} &nbsp;·&nbsp; {d.products && d.products.length > 0 ? d.products.map(p => `${p.name} ${p.qty} ${p.unit}`).join(' · ') : 'No products'}</div>
                           </div>
                           <div style={{ textAlign: 'right', flexShrink: 0 }}><div style={{ fontSize: '13px', fontWeight: 700 }}>{d.time}</div></div>
                         </div>
@@ -623,8 +628,6 @@ export default function Dashboard() {
                             <span className={`chip ${meta.chipCls}`}>{meta.label}</span>
                             <span style={{ fontSize: '12px', color: '#6B7280', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><i className="ti ti-map-pin" style={{ fontSize: '13px', color: '#C8D0DA' }}></i>{d.site}</span>
                           </div>
-                          <div style={{ fontSize: '12px', color: '#6B7280', marginTop: '6px' }}>{d.operator} · {d.vehicle}</div>
-                          <div style={{ fontSize: '12px', color: '#374151', marginTop: '3px', fontWeight: 500 }}>{prodSumm}</div>
                         </div>
                         <div style={{ width: '200px', flexShrink: 0 }}>
                           <div className="step-track">
@@ -695,7 +698,7 @@ export default function Dashboard() {
                 <div className="card" style={{ overflow: 'hidden' }}>
                   <div style={{ padding: '18px 22px', borderBottom: '1px solid #F3F5F8', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FCFDFE' }}>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ fontSize: '17px', fontWeight: 800, color: '#1E3A5C', letterSpacing: '-.3px' }}>{sel.id}</span><span className="chip chip-red"><i className="ti ti-alert-circle" style={{ fontSize: '10px' }}></i>Awaiting Signature</span></div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ fontSize: '17px', fontWeight: 800, color: '#1E3A5C', letterSpacing: '-.3px' }}>{sel.id}</span>{sel.step === 2 && !signed[sel.id] && <span className="chip chip-red"><i className="ti ti-alert-circle" style={{ fontSize: '10px' }}></i>Awaiting Signature</span>}</div>
                       <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '4px' }}>Docket {sel.docket} · {sel.site} · Delivered {sel.deliveredAt}</div>
                     </div>
                     <button className="btn-ghost" style={{ color: '#B45309', borderColor: '#FDE68A' }}><i className="ti ti-flag" style={{ fontSize: '15px' }}></i>Raise a dispute</button>
@@ -756,9 +759,9 @@ export default function Dashboard() {
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '14px', fontSize: '11px', color: '#9CA3AF' }}><i className="ti ti-clock" style={{ fontSize: '13px' }}></i>Timestamp will be recorded as 29 Jun 2026, 10:24 IST</div>
 
-                      <button className="btn-orange" disabled={!decl[selId] || !hasSig[selId] || sel.step < 3} onClick={() => setShowPwd(true)} style={{ width: '100%', justifyContent: 'center', padding: '11px', marginTop: '14px', fontSize: '13.5px', opacity: sel.step < 3 ? 0.6 : 1 }}><i className="ti ti-writing-sign" style={{ fontSize: '16px' }}></i>Sign &amp; Confirm</button>
+                      <button className="btn-orange" disabled={!decl[selId] || !hasSig[selId] || sel.step < 2} onClick={() => setShowPwd(true)} style={{ width: '100%', justifyContent: 'center', padding: '11px', marginTop: '14px', fontSize: '13.5px', opacity: sel.step < 2 ? 0.6 : 1 }}><i className="ti ti-writing-sign" style={{ fontSize: '16px' }}></i>Sign &amp; Confirm</button>
                       <div style={{ fontSize: '10.5px', color: '#9CA3AF', textAlign: 'center', marginTop: '8px' }}>
-                        {sel.step < 3 ? 'Cannot sign until docket is submitted' : (decl[selId] && hasSig[selId] ? 'Ready to sign' : 'Draw your signature and accept the declaration to continue')}
+                        {sel.step < 2 ? 'Cannot sign until docket is delivered' : (decl[selId] && hasSig[selId] ? 'Ready to sign' : 'Draw your signature and accept the declaration to continue')}
                       </div>
                     </div>
                   </div>
@@ -788,7 +791,7 @@ export default function Dashboard() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div>
-                  {detailEffStep === 3 ? (
+                  {detailEffStep === 2 && !signed[detailData?.id] ? (
                     <span style={{ fontSize: '12px', fontWeight: 700, color: '#DC2626', background: '#FEF2F2', border: '1px solid #FECACA', padding: '6px 16px', borderRadius: '100px' }}>Awaiting Signature</span>
                   ) : (
                     <span className={`chip ${detailMeta.chipCls}`} style={{ padding: '6px 16px', fontSize: '12px' }}>{detailMeta.label}</span>
@@ -824,18 +827,19 @@ export default function Dashboard() {
             <div className="info-card">
               <div className="info-grid">
                 <div>
-                  <div className="info-col-title">Vehicle Information</div>
+                  <div className="info-col-title">Delivery Information</div>
                   <div className="info-row"><span className="info-k">Vehicle ID</span><span className="info-v">{detailData.vehicle}</span></div>
-                  <div className="info-row"><span className="info-k">Operator</span><span className="info-v">{detailData.operator}</span></div>
+                  <div className="info-row"><span className="info-k">Customer PO</span><span className="info-v">{detailData.customerPO}</span></div>
+                  <div className="info-row"><span className="info-k">Contract ID</span><span className="info-v">{detailData.contractId}</span></div>
                   <div className="info-row"><span className="info-k">{detailEffStep >= 2 ? 'Delivered Date' : 'Delivery Date'}</span><span className="info-v">{detailEffStep >= 2 ? detailData.deliveredAt : detailData.date}</span></div>
                   <div className="info-row"><span className="info-k">Site Arrival</span><span className="info-v">{detailData.arrival}</span></div>
                 </div>
                 <div>
                   <div className="info-col-title">Crew Details</div>
                   <div>
-                    <div className="info-row"><span className="info-k">Shotfirer</span><span className="info-v">{detailData.shotfirer}</span></div>
-                    {(detailData.crew || []).map((c, i) => <div key={i} className="info-row"><span className="info-k">Crew</span><span className="info-v">{c}</span></div>)}
-                    <div className="info-row"><span className="info-k">Awaiting signature</span><span className="info-v" style={{ color: detailEffStep === 3 ? '#F97316' : 'inherit' }}>{detailEffStep === 3 ? 'from 3 days' : '—'}</span></div>
+                    <div className="info-row"><span className="info-k">Operator</span><span className="info-v">{detailData.operator === 'Unknown' ? '-' : detailData.operator}</span></div>
+                    <div className="info-row"><span className="info-k">Crew Member</span><span className="info-v">{detailData.shotfirer === 'Unknown' ? '-' : detailData.shotfirer}</span></div>
+                    {(detailData.crew || []).map((c, i) => <div key={i} className="info-row"><span className="info-k">Crew</span><span className="info-v">{c === 'Unknown' ? '-' : c}</span></div>)}
                   </div>
                 </div>
               </div>
@@ -843,24 +847,31 @@ export default function Dashboard() {
 
             <div className="dark-table">
               <div className="dt-header">Products &amp; Services</div>
-              <div className="dt-cols">
+              <div className="dt-cols" style={{ gridTemplateColumns: detailEffStep >= 2 ? '100px 1fr 100px 100px' : '100px 1fr 120px' }}>
                 <div>Category</div>
                 <div>Item Description</div>
-                <div style={{ textAlign: 'right' }}>Quantity</div>
+                <div style={{ textAlign: 'right' }}>{detailEffStep >= 2 ? 'Planned' : 'Quantity'}</div>
+                {detailEffStep >= 2 && <div style={{ textAlign: 'right' }}>Actual</div>}
               </div>
               <div>
                 {detailData.products && detailData.products.map((p, i) => (
-                  <div key={`p-${i}`} className="dt-row">
+                  <div key={`p-${i}`} className="dt-row" style={{ gridTemplateColumns: detailEffStep >= 2 ? '100px 1fr 100px 100px' : '100px 1fr 120px' }}>
                     <div><span className={`dt-pill ${p.cat === 'BULK' ? 'dt-pill-bulk' : 'dt-pill-ispe'}`}>{p.cat}</span></div>
                     <div className="dt-name">{p.name}</div>
-                    <div className="dt-qty">{p.qty} <span className="dt-unit">{p.unit}</span></div>
+                    <div className="dt-qty" style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }}><span>{p.qty}</span><span className="dt-unit" style={{ width: '22px', textAlign: 'left' }}>{p.unit}</span></div>
+                    {detailEffStep >= 2 && (
+                      <div className="dt-qty" style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }}><span>{p.actualQty != null ? p.actualQty : '-'}</span><span className="dt-unit" style={{ width: '22px', textAlign: 'left' }}>{p.unit}</span></div>
+                    )}
                   </div>
                 ))}
                 {detailData.services && detailData.services.map((s, i) => (
-                  <div key={`s-${i}`} className="dt-row">
+                  <div key={`s-${i}`} className="dt-row" style={{ gridTemplateColumns: detailEffStep >= 2 ? '100px 1fr 100px 100px' : '100px 1fr 120px' }}>
                     <div><span className="dt-pill dt-pill-srv">SERVICE</span></div>
                     <div className="dt-name">{s.name}</div>
-                    <div className="dt-qty">{s.qty} <span className="dt-unit">{s.unit}</span></div>
+                    <div className="dt-qty" style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }}><span>{s.qty}</span><span className="dt-unit" style={{ width: '22px', textAlign: 'left' }}>{s.unit}</span></div>
+                    {detailEffStep >= 2 && (
+                      <div className="dt-qty" style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }}><span>{s.actualQty != null ? s.actualQty : '-'}</span><span className="dt-unit" style={{ width: '22px', textAlign: 'left' }}>{s.unit}</span></div>
+                    )}
                   </div>
                 ))}
               </div>
