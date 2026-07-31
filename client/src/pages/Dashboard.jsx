@@ -148,7 +148,7 @@ export default function Dashboard() {
     return true;
   };
 
-  const pendingAll = deliveries.filter(d => d.step < 3 && !signed[d.id]);
+  const pendingAll = deliveries.filter(d => d.step === 2 && !signed[d.id]);
   const pendingCount = pendingAll.length;
 
   let selId = selectedSignId;
@@ -175,8 +175,6 @@ export default function Dashboard() {
   };
 
   const handleSignConfirm = async () => {
-    if (pwd.length < 4) { setPwdError(true); return; }
-    
     const dbName = sel?.signatureData?.signedBy;
     const inputName = signerNames[selId] !== undefined ? signerNames[selId] : (dbName || '');
     
@@ -187,8 +185,6 @@ export default function Dashboard() {
     
     if (dbName && dbName !== inputName) {
       if (!window.confirm(`Signed By is already recorded as "${dbName}". Do you want to update it to "${inputName}"?`)) {
-        setShowPwd(false);
-        setPwd('');
         return;
       }
     }
@@ -212,8 +208,6 @@ export default function Dashboard() {
         setDeliveries(updatedDeliveries);
         setSigned({ ...signed, [selectedSignId]: true });
         setJustSigned(selectedSignId);
-        setShowPwd(false);
-        setPwd('');
       } else {
         alert('Failed to sign docket. Please try again.');
       }
@@ -616,8 +610,8 @@ export default function Dashboard() {
                   <div style={{ padding: '40px 0', fontSize: '13.5px', color: '#6B7280', textAlign: 'center' }}>No deliveries match your filters.</div>
                 ) : rows.map(d => {
                   const meta = statusMeta(d.step, signed[d.id]);
-                  const sl = stepLabelInfo(signed[d.id] ? 4 : d.step);
-                  const trackItems = buildTrack(signed[d.id] ? 4 : d.step);
+                  const sl = stepLabelInfo(d.step);
+                  const trackItems = buildTrack(d.step);
                   const prodSumm = d.products && d.products.length > 0 ? d.products.map(p => `${p.name} ${p.qty} ${p.unit}`).join(' · ') : 'No products';
                   return (
                     <div key={d.id} className="del-row" onClick={() => setDetailId(d.id)}>
@@ -759,7 +753,7 @@ export default function Dashboard() {
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '14px', fontSize: '11px', color: '#9CA3AF' }}><i className="ti ti-clock" style={{ fontSize: '13px' }}></i>Timestamp will be recorded as 29 Jun 2026, 10:24 IST</div>
 
-                      <button className="btn-orange" disabled={!decl[selId] || !hasSig[selId] || sel.step < 2} onClick={() => setShowPwd(true)} style={{ width: '100%', justifyContent: 'center', padding: '11px', marginTop: '14px', fontSize: '13.5px', opacity: sel.step < 2 ? 0.6 : 1 }}><i className="ti ti-writing-sign" style={{ fontSize: '16px' }}></i>Sign &amp; Confirm</button>
+                      <button className="btn-orange" disabled={!decl[selId] || !hasSig[selId] || sel.step < 2} onClick={handleSignConfirm} style={{ width: '100%', justifyContent: 'center', padding: '11px', marginTop: '14px', fontSize: '13.5px', opacity: sel.step < 2 ? 0.6 : 1 }}><i className="ti ti-writing-sign" style={{ fontSize: '16px' }}></i>Sign &amp; Confirm</button>
                       <div style={{ fontSize: '10.5px', color: '#9CA3AF', textAlign: 'center', marginTop: '8px' }}>
                         {sel.step < 2 ? 'Cannot sign until docket is delivered' : (decl[selId] && hasSig[selId] ? 'Ready to sign' : 'Draw your signature and accept the declaration to continue')}
                       </div>
@@ -886,27 +880,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* ============ PASSWORD MODAL ============ */}
-      {showPwd && (
-        <div className="overlay" style={{ zIndex: 70, display: 'flex' }} onClick={(e) => { if (e.target.classList.contains('overlay')) setShowPwd(false); }}>
-          <div className="modal-card">
-            <div style={{ padding: '22px 24px 6px' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '11px', background: '#EEF3FA', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}><i className="ti ti-shield-lock" style={{ fontSize: '22px', color: '#1E3A5C' }}></i></div>
-              <div style={{ fontSize: '17px', fontWeight: 800, color: '#111827', letterSpacing: '-.3px' }}>Confirm your identity</div>
-              <div style={{ fontSize: '12.5px', color: '#6B7280', marginTop: '5px', lineHeight: 1.5 }}>Re-enter your password to record your digital signature on <b style={{ color: '#111827' }}>{selectedSignId}</b>. This action is legally binding.</div>
-            </div>
-            <div style={{ padding: '16px 24px 0' }}>
-              <div style={{ fontSize: '11px', fontWeight: 600, color: '#6B7280', marginBottom: '6px' }}>Password</div>
-              <input className="inp" type="password" value={pwd} onChange={(e) => { setPwd(e.target.value); setPwdError(false); }} placeholder="Enter your password" />
-              {pwdError && <div style={{ fontSize: '11px', color: '#DC2626', fontWeight: 600, marginTop: '6px' }}>Please enter your password to continue.</div>}
-            </div>
-            <div style={{ padding: '20px 24px', display: 'flex', gap: '10px' }}>
-              <button className="btn-ghost" onClick={() => setShowPwd(false)} style={{ flex: 1, justifyContent: 'center', padding: '10px' }}>Cancel</button>
-              <button className="btn-orange" onClick={handleSignConfirm} style={{ flex: 1.4, justifyContent: 'center', padding: '10px' }}><i className="ti ti-writing-sign" style={{ fontSize: '15px' }}></i>Record signature</button>
-            </div>
-          </div>
-        </div>
-      )}
+
 
     </div>
   );
