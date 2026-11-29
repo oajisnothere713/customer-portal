@@ -34,9 +34,11 @@ export const getDeliveries = async (req, res) => {
           
           let step = 0;
           if (docket.status === 'submitted') step = 4;
-          else if (docket.signature && docket.signature.isSigned) step = 3;
+          else if (docket.status === 'signed') step = 3;
           else if (docket.status === 'delivered') step = 2;
-          else if (docket.status === 'inprogress') step = 1;
+          else if (docket.status === 'inprogress' || docket.status === 'in_progress') step = 1;
+          else if (docket.status === 'planned') step = 0;
+          else if (docket.signature && docket.signature.isSigned) step = 3;
 
           deliveries.push({
             id: docket.docketNumber,
