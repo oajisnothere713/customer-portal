@@ -3,6 +3,25 @@ import '../styles/dashboard.css';
 
 const STAGES = ['Planned', 'In Progress', 'Delivered', 'Signed', 'Submitted to ERP'];
 
+function formatCategoryLabel(cat) {
+  if (!cat) return '';
+  return cat.toUpperCase() === 'IS&PE' ? 'PACKAGED' : cat;
+}
+
+function formatTimestampIST(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(date);
+  const get = (type) => parts.find(p => p.type === type)?.value || '';
+  return `${get('day')} ${get('month')} ${get('year')}, ${get('hour')}:${get('minute')} IST`;
+}
+
 function getVisualStep(step) {
   if (step >= 2) return step + 1; 
   return step;
@@ -102,6 +121,7 @@ export default function Dashboard() {
   const [pwd, setPwd] = useState('');
   const [pwdError, setPwdError] = useState(false);
   const [justSigned, setJustSigned] = useState(null);
+  const [currentTime, setCurrentTime] = useState(() => new Date());
 
   const canvasRef = useRef(null);
   const ctxRef = useRef(null);
@@ -138,7 +158,10 @@ export default function Dashboard() {
 
   const matchSearchSiteCat = (d) => {
     if (siteFilter !== 'all' && d.site !== siteFilter) return false;
-    if (catFilter !== 'all' && (!d.products || !d.products.some(p => p.cat === catFilter || p.category === catFilter))) return false;
+    if (catFilter !== 'all' && (!d.products || !d.products.some(p => {
+      const rawCat = p.cat || p.category || '';
+      return rawCat === catFilter || formatCategoryLabel(rawCat) === catFilter;
+    }))) return false;
     if (monthFilter !== 'all' && (!d.date || !d.date.includes(monthFilter))) return false;
     const q = search.trim().toLowerCase();
     if (q) {
@@ -273,6 +296,13 @@ export default function Dashboard() {
     return () => window.removeEventListener('mouseup', handleCanvasMouseUp);
   }, []);
 
+  useEffect(() => {
+    if (screen !== 'sign') return;
+    setCurrentTime(new Date());
+    const timer = setInterval(() => setCurrentTime(new Date()), 15000);
+    return () => clearInterval(timer);
+  }, [screen]);
+
   const now = new Date();
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -357,9 +387,9 @@ export default function Dashboard() {
       <aside style={{ width: '236px', minWidth: '236px', background: '#fff', borderRight: '1px solid #E8EDF3', display: 'flex', flexDirection: 'column', height: '100vh', flexShrink: 0 }}>
         <div style={{ padding: '20px 18px 16px', borderBottom: '1px solid #F3F5F8' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#E8590C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11.5px', fontWeight: 800, color: '#fff', flexShrink: 0 }}>SI</div>
+            <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#E8590C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11.5px', fontWeight: 800, color: '#fff', flexShrink: 0 }}>DE</div>
             <div>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#111827', letterSpacing: '-.2px' }}>Solar Industries</div>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: '#111827', letterSpacing: '-.2px' }}>Demo Explosives Co.</div>
               <div style={{ fontSize: '10.5px', color: '#9CA3AF', fontWeight: 500, marginTop: '1px' }}>Customer Portal</div>
             </div>
           </div>
@@ -367,8 +397,8 @@ export default function Dashboard() {
 
         <div style={{ margin: '12px 14px', padding: '11px 13px', background: '#F8FAFD', borderRadius: '10px', border: '1px solid #E8EDF3' }}>
           <div style={{ fontSize: '9.5px', fontWeight: 700, color: '#B0B8C4', textTransform: 'uppercase', letterSpacing: '.8px', marginBottom: '4px' }}>Logged in as</div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', lineHeight: 1.2 }}>JK Cement Works</div>
-          <div style={{ fontSize: '11px', color: '#6B7280', marginTop: '2px' }}>Panna, Madhya Pradesh · ID 6201</div>
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', lineHeight: 1.2 }}>Demo Mining Co.</div>
+          <div style={{ fontSize: '11px', color: '#6B7280', marginTop: '2px' }}>North Bench 4 · ID 6211</div>
         </div>
 
         <nav style={{ flex: 1, padding: '4px 10px', overflowY: 'auto' }}>
@@ -521,7 +551,7 @@ export default function Dashboard() {
                     </div>
                   ) : pendingAll.map(d => (
                     <div key={d.id} style={{ padding: '14px 0', borderBottom: '1px solid #F5F7FA' }}>
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}><div style={{ width: '30px', height: '30px', background: '#FEF2F2', borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '1px' }}><i className="ti ti-signature" style={{ fontSize: '14px', color: '#DC2626' }}></i></div><div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13px', fontWeight: 700 }}>{d.id}</div><div style={{ fontSize: '11.5px', color: '#6B7280', marginTop: '3px', lineHeight: 1.5 }}>{d.site} · {d.products && d.products.length > 0 ? `${d.products[0].name} ${d.products[0].qty} ${d.products[0].unit}` : 'No products'}<br/>Delivered by {d.operator} · {d.date}</div><div style={{ fontSize: '10.5px', color: '#DC2626', fontWeight: 600, marginTop: '5px' }}>Waiting 1 day · invoice on hold</div></div></div>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}><div style={{ width: '30px', height: '30px', background: '#FEF2F2', borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '1px' }}><i className="ti ti-signature" style={{ fontSize: '14px', color: '#DC2626' }}></i></div><div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13px', fontWeight: 700 }}>{d.id}</div><div style={{ fontSize: '11.5px', color: '#6B7280', marginTop: '3px', lineHeight: 1.5 }}>{d.site} · {d.products && d.products.length > 0 ? `${d.products[0].name} ${d.products[0].actualQty != null ? d.products[0].actualQty : d.products[0].qty} ${d.products[0].unit}` : 'No products'}<br/>Delivered by {d.operator} · {d.date}</div><div style={{ fontSize: '10.5px', color: '#DC2626', fontWeight: 600, marginTop: '5px' }}>Waiting 1 day · invoice on hold</div></div></div>
                       <button className="btn-orange" onClick={() => { setScreen('sign'); setSelectedSignId(d.id); }} style={{ width: '100%', justifyContent: 'center', marginTop: '10px', padding: '8px' }}><i className="ti ti-signature" style={{ fontSize: '14px' }}></i>Sign docket</button>
                     </div>
                   ))}
@@ -567,7 +597,7 @@ export default function Dashboard() {
               <span style={{ fontSize: '11.5px', color: '#9CA3AF', fontWeight: 500 }}>Category</span>
               <button className={`fchip ${catFilter === 'all' ? 'active' : ''}`} onClick={() => setCatFilter('all')}>All</button>
               <button className={`fchip ${catFilter === 'BULK' ? 'active' : ''}`} onClick={() => setCatFilter('BULK')}>BULK</button>
-              <button className={`fchip ${catFilter === 'IS&PE' ? 'active' : ''}`} onClick={() => setCatFilter('IS&PE')}>IS&amp;PE</button>
+              <button className={`fchip ${catFilter === 'PACKAGED' ? 'active' : ''}`} onClick={() => setCatFilter('PACKAGED')}>PACKAGED</button>
               <div style={{ width: '1px', height: '24px', background: '#E8EDF3', margin: '0 2px' }}></div>
               <button className="btn-ghost" style={{ height: '38px' }}><i className="ti ti-file-export" style={{ fontSize: '15px', color: '#9CA3AF' }}></i>CSV</button>
               <button className="btn-ghost" style={{ height: '38px' }}><i className="ti ti-file-type-pdf" style={{ fontSize: '15px', color: '#9CA3AF' }}></i>PDF</button>
@@ -655,7 +685,7 @@ export default function Dashboard() {
           {justSigned && (
             <div style={{ display: 'flex', background: '#F0FDF4', border: '1.5px solid #BBF7D0', borderRadius: '12px', padding: '14px 18px', alignItems: 'center', gap: '14px', marginBottom: '18px' }}>
               <div style={{ width: '38px', height: '38px', background: '#16A34A', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><i className="ti ti-check" style={{ fontSize: '20px', color: '#fff' }}></i></div>
-              <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13.5px', fontWeight: 700, color: '#14532D' }}>{justSigned} signed successfully</div><div style={{ fontSize: '12px', color: '#15803D', marginTop: '2px' }}>Solar Industries has been notified to proceed with invoicing.</div></div>
+              <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13.5px', fontWeight: 700, color: '#14532D' }}>{justSigned} signed successfully</div><div style={{ fontSize: '12px', color: '#15803D', marginTop: '2px' }}>Demo Explosives Co. has been notified to proceed with invoicing.</div></div>
               <button className="btn-ghost" style={{ borderColor: '#BBF7D0', color: '#15803D' }}><i className="ti ti-download" style={{ fontSize: '15px' }}></i>Download docket</button>
             </div>
           )}
@@ -712,14 +742,14 @@ export default function Dashboard() {
                       <div style={{ fontSize: '11px', fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '.6px', margin: '18px 0 4px' }}>Products delivered</div>
                       <div>
                         {sel.products && sel.products.map((pr, i) => (
-                          <div key={i} className="prod-row"><span className={`cat-pill ${pr.cat === 'BULK' ? 'cat-bulk' : 'cat-ispe'}`}>{pr.cat}</span><span style={{ flex: 1, fontSize: '12.5px', fontWeight: 600, color: '#111827' }}>{pr.name}</span><span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E3A5C' }}>{pr.qty} {pr.unit}</span></div>
+                          <div key={i} className="prod-row"><span className={`cat-pill ${pr.cat === 'BULK' ? 'cat-bulk' : 'cat-ispe'}`}>{formatCategoryLabel(pr.cat)}</span><span style={{ flex: 1, fontSize: '12.5px', fontWeight: 600, color: '#111827' }}>{pr.name}</span><span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E3A5C' }}>{pr.actualQty != null ? pr.actualQty : '-'} {pr.unit}</span></div>
                         ))}
                       </div>
 
                       <div style={{ fontSize: '11px', fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '.6px', margin: '18px 0 4px' }}>Services</div>
                       <div>
                         {sel.services && sel.services.map((sv, i) => (
-                          <div key={i} className="prod-row"><i className="ti ti-tool" style={{ fontSize: '14px', color: '#9CA3AF' }}></i><span style={{ flex: 1, fontSize: '12.5px', fontWeight: 600, color: '#111827' }}>{sv.name}</span><span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E3A5C' }}>{sv.qty} {sv.unit}</span></div>
+                          <div key={i} className="prod-row"><i className="ti ti-tool" style={{ fontSize: '14px', color: '#9CA3AF' }}></i><span style={{ flex: 1, fontSize: '12.5px', fontWeight: 600, color: '#111827' }}>{sv.name}</span><span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E3A5C' }}>{sv.actualQty != null ? sv.actualQty : '-'} {sv.unit}</span></div>
                         ))}
                       </div>
                     </div>
@@ -748,10 +778,10 @@ export default function Dashboard() {
                         <span className={`check ${decl[selId] ? 'on' : ''}`}>
                           {decl[selId] && <i className="ti ti-check" style={{ fontSize: '13px', color: '#fff' }}></i>}
                         </span>
-                        <span style={{ fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>I declare that the above information is true and correct, and that I am authorised to sign on behalf of JK Cement Works.</span>
+                        <span style={{ fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>I declare that the above information is true and correct, and that I am authorised to sign on behalf of Demo Mining Co.</span>
                       </label>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '14px', fontSize: '11px', color: '#9CA3AF' }}><i className="ti ti-clock" style={{ fontSize: '13px' }}></i>Timestamp will be recorded as 29 Jun 2026, 10:24 IST</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '14px', fontSize: '11px', color: '#9CA3AF' }}><i className="ti ti-clock" style={{ fontSize: '13px' }}></i>Timestamp will be recorded as {formatTimestampIST(currentTime)}</div>
 
                       <button className="btn-orange" disabled={!decl[selId] || !hasSig[selId] || sel.step < 2} onClick={handleSignConfirm} style={{ width: '100%', justifyContent: 'center', padding: '11px', marginTop: '14px', fontSize: '13.5px', opacity: sel.step < 2 ? 0.6 : 1 }}><i className="ti ti-writing-sign" style={{ fontSize: '16px' }}></i>Sign &amp; Confirm</button>
                       <div style={{ fontSize: '10.5px', color: '#9CA3AF', textAlign: 'center', marginTop: '8px' }}>
@@ -766,7 +796,7 @@ export default function Dashboard() {
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '80px 20px', textAlign: 'center' }}>
               <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}><i className="ti ti-circle-check" style={{ fontSize: '34px', color: '#16A34A' }}></i></div>
               <div style={{ fontSize: '17px', fontWeight: 800, color: '#111827' }}>All dockets signed</div>
-              <div style={{ fontSize: '13px', color: '#9CA3AF', marginTop: '6px', maxWidth: '340px', lineHeight: 1.5 }}>You have no dockets awaiting signature. Solar Industries has been notified to proceed with invoicing.</div>
+              <div style={{ fontSize: '13px', color: '#9CA3AF', marginTop: '6px', maxWidth: '340px', lineHeight: 1.5 }}>You have no dockets awaiting signature. Demo Explosives Co. has been notified to proceed with invoicing.</div>
               <button className="btn-ghost" onClick={() => setScreen('deliveries')} style={{ marginTop: '18px' }}><i className="ti ti-truck-delivery" style={{ fontSize: '15px' }}></i>View all deliveries</button>
             </div>
           )}
@@ -850,7 +880,7 @@ export default function Dashboard() {
               <div>
                 {detailData.products && detailData.products.map((p, i) => (
                   <div key={`p-${i}`} className="dt-row" style={{ gridTemplateColumns: detailEffStep >= 2 ? '100px 1fr 100px 100px' : '100px 1fr 120px' }}>
-                    <div><span className={`dt-pill ${p.cat === 'BULK' ? 'dt-pill-bulk' : 'dt-pill-ispe'}`}>{p.cat}</span></div>
+                    <div><span className={`dt-pill ${p.cat === 'BULK' ? 'dt-pill-bulk' : 'dt-pill-ispe'}`}>{formatCategoryLabel(p.cat)}</span></div>
                     <div className="dt-name">{p.name}</div>
                     <div className="dt-qty" style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }}><span>{p.qty}</span><span className="dt-unit" style={{ width: '22px', textAlign: 'left' }}>{p.unit}</span></div>
                     {detailEffStep >= 2 && (

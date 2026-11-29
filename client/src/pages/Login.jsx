@@ -39,9 +39,9 @@ export default function Login() {
 
         {/* logo */}
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#E8590C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', fontWeight: 800, color: '#fff', letterSpacing: '-.3px' }}>SI</div>
+          <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: '#E8590C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', fontWeight: 800, color: '#fff', letterSpacing: '-.3px' }}>DE</div>
           <div>
-            <div style={{ fontSize: '15px', fontWeight: 800, color: '#fff', letterSpacing: '-.2px' }}>Solar Industries</div>
+            <div style={{ fontSize: '15px', fontWeight: 800, color: '#fff', letterSpacing: '-.2px' }}>Demo Explosives Co.</div>
             <div style={{ fontSize: '11px', color: '#7E8CA0', fontWeight: 500, marginTop: '1px' }}>Customer Portal</div>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function Login() {
 
         {/* footer */}
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '11.5px', color: '#5B6678' }}>
-          <span>© 2026 Solar Industries India Ltd.</span>
+          <span>© 2026 Demo Explosives Co.</span>
           <span>Licensed explosives manufacturer</span>
         </div>
       </div>
@@ -78,14 +78,14 @@ export default function Login() {
           {/* customer badge */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '11px', background: '#fff', border: '1px solid #E8EDF3', borderRadius: '11px', padding: '11px 14px', marginBottom: '22px' }}>
             <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#EEF3FA', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><i className="ti ti-building-factory-2" style={{ fontSize: '18px', color: '#1E3A5C' }}></i></div>
-            <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13px', fontWeight: 700, color: '#111827' }}>JK Cement Works</div><div style={{ fontSize: '11px', color: '#9CA3AF' }}>Panna, Madhya Pradesh · Customer ID 6201</div></div>
+            <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: '13px', fontWeight: 700, color: '#111827' }}>Demo Mining Co.</div><div style={{ fontSize: '11px', color: '#9CA3AF' }}>North Bench 4 · Customer ID 6211</div></div>
             <a className="link" style={{ fontSize: '12px', cursor: 'pointer' }} onClick={handleSwitchAccount}>Switch</a>
           </div>
 
           {/* form */}
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#374151', marginBottom: '7px' }}>Email or User ID</label>
-            <div className="inp-wrap"><i className="ti ti-user lead"></i><input className="inp" id="email" placeholder="rajesh.sharma@jkcement.com" /></div>
+            <div className="inp-wrap"><i className="ti ti-user lead"></i><input className="inp" id="email" placeholder="rajesh.sharma@demomining.com" /></div>
           </div>
 
           <div style={{ marginBottom: '14px' }}>
@@ -117,7 +117,7 @@ export default function Login() {
 
           <button className="btn-orange" style={{ background: '#fff', color: '#1E3A5C', border: '1.5px solid #D8E0EA' }} onClick={handleSSO}><i className="ti ti-shield-lock" style={{ fontSize: '17px' }}></i>Sign in with company SSO</button>
 
-          <p style={{ fontSize: '12px', color: '#9CA3AF', textAlign: 'center', marginTop: '24px', lineHeight: 1.6 }}>Trouble signing in? Contact your Solar Industries<br/>account manager or <a className="link" style={{ cursor: 'pointer' }} onClick={handleSupport}>portal support</a>.</p>
+          <p style={{ fontSize: '12px', color: '#9CA3AF', textAlign: 'center', marginTop: '24px', lineHeight: 1.6 }}>Trouble signing in? Contact your Demo Explosives Co.<br/>account manager or <a className="link" style={{ cursor: 'pointer' }} onClick={handleSupport}>portal support</a>.</p>
 
           {/* security note */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginTop: '20px', fontSize: '11px', color: '#9CA3AF' }}><i className="ti ti-lock-check" style={{ fontSize: '14px', color: '#16A34A' }}></i>Secured · 256-bit TLS encryption</div>
