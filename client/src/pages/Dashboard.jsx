@@ -200,16 +200,11 @@ export default function Dashboard() {
   const handleSignConfirm = async () => {
     const dbName = sel?.signatureData?.signedBy;
     const inputName = signerNames[selId] !== undefined ? signerNames[selId] : (dbName || '');
+    const trimmedName = inputName.trim();
     
-    if (!inputName.trim()) {
+    if (!trimmedName) {
       alert("Please enter the name of the person signing.");
       return;
-    }
-    
-    if (dbName && dbName !== inputName) {
-      if (!window.confirm(`Signed By is already recorded as "${dbName}". Do you want to update it to "${inputName}"?`)) {
-        return;
-      }
     }
     
     try {
@@ -217,7 +212,7 @@ export default function Dashboard() {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          signedBy: inputName,
+          signedBy: trimmedName,
           designation: 'Site Manager'
         })
       });
@@ -826,22 +821,22 @@ export default function Dashboard() {
             </div>
 
             <div className="ht-container">
-              {buildTimeline(detailEffStep).map((t, idx) => {
+              {buildTimeline(detailEffStep).map((t, idx, arr) => {
                 const isDone = t.st === 'done';
                 const isActive = t.st === 'active';
-                const textColor = isDone ? '#16A34A' : (isActive ? '#111827' : '#9CA3AF');
-                const subColor = '#9CA3AF';
+                const isLineDone = isDone && arr[idx + 1]?.st === 'done';
+                const textColor = isDone ? '#15803D' : (isActive ? '#1E3A5C' : '#94A3B8');
+                const subColor = isDone ? '#64748B' : (isActive ? '#475569' : '#94A3B8');
                 const subText = isDone ? 'Completed' : 'Pending';
                 return (
                   <div key={idx} className="ht-item">
-                    {idx < 5 && (
-                      <div className={`ht-line ${idx < detailEffStep ? 'done' : ''}`}></div>
+                    {idx < arr.length - 1 && (
+                      <div className={`ht-line ${isLineDone ? 'done' : ''}`}></div>
                     )}
                     <div className={`ht-circle ${isDone ? 'done' : ''} ${isActive ? 'current' : ''}`}>
-                      {isDone && <i className="ti ti-check"></i>}
-                      {isActive && <i className="ti ti-circle-dot"></i>}
+                      {isDone ? <i className="ti ti-check"></i> : isActive ? <span className="ht-dot"></span> : <span className="ht-dot-muted"></span>}
                     </div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: textColor, marginTop: '12px' }}>{t.label}</div>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: textColor, marginTop: '10px' }}>{t.label}</div>
                     <div style={{ fontSize: '10.5px', fontWeight: 600, color: subColor, marginTop: '2px' }}>{subText}</div>
                   </div>
                 );
