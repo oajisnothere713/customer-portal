@@ -41,7 +41,7 @@ function statusMeta(step, isSigned) {
 function buildTrack(step) {
   const vStep = getVisualStep(step);
   const items = [];
-  const submitted = vStep === 5;
+  const submitted = vStep >= 4;
   for (let i = 0; i < 5; i++) {
     let nodeState = '';
     if (submitted) nodeState = 'done';
@@ -60,16 +60,16 @@ function buildTrack(step) {
 
 function stepLabelInfo(step) {
   const vStep = getVisualStep(step);
-  const map = { 0: '#1E3A5C', 1: '#D97706', 2: '#1E3A5C', 3: '#16A34A', 4: '#16A34A' };
+  const map = { 0: '#1E3A5C', 1: '#D97706', 2: '#1E3A5C', 3: '#16A34A', 4: '#16A34A', 5: '#16A34A' };
   const m = statusMeta(step);
   let label = m.label;
   if (vStep === 5) label = 'Complete';
-  return { label, color: map[vStep] };
+  return { label, color: map[vStep] || '#16A34A' };
 }
 
 function buildTimeline(step) {
   const vStep = getVisualStep(step);
-  const submitted = vStep === 5;
+  const submitted = vStep >= 4;
   return STAGES.map((label, i) => {
     let st;
     if (submitted) st = 'done';
@@ -718,7 +718,7 @@ export default function Dashboard() {
                   <div style={{ padding: '18px 22px', borderBottom: '1px solid #F3F5F8', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FCFDFE' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ fontSize: '17px', fontWeight: 800, color: '#1E3A5C', letterSpacing: '-.3px' }}>{sel.id}</span>{sel.step === 2 && !signed[sel.id] && <span className="chip chip-red"><i className="ti ti-alert-circle" style={{ fontSize: '10px' }}></i>Awaiting Signature</span>}</div>
-                      <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '4px' }}>Docket {sel.docket} · {sel.site} · Delivered {sel.deliveredAt}</div>
+                      <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '4px' }}>Docket {sel.docket} · {sel.site} · Delivered {sel.deliveredAt || sel.date}</div>
                     </div>
                     <button className="btn-ghost" style={{ color: '#B45309', borderColor: '#FDE68A' }}><i className="ti ti-flag" style={{ fontSize: '15px' }}></i>Raise a dispute</button>
                   </div>
@@ -731,7 +731,7 @@ export default function Dashboard() {
                         <div className="kv-row"><span className="kv-k">Operator</span><span className="kv-v">{sel.operator}</span></div>
                         <div className="kv-row"><span className="kv-k">Shotfirer</span><span className="kv-v">{sel.shotfirer}</span></div>
                         <div className="kv-row"><span className="kv-k">Departure</span><span className="kv-v">{sel.departure}</span></div>
-                        <div className="kv-row"><span className="kv-k">Site arrival</span><span className="kv-v">{sel.arrival}</span></div>
+                        <div className="kv-row"><span className="kv-k">Site arrival</span><span className="kv-v">{sel.arrival || '9:00 AM'}</span></div>
                       </div>
                       
                       <div style={{ fontSize: '11px', fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '.6px', margin: '18px 0 4px' }}>Products delivered</div>
@@ -850,8 +850,8 @@ export default function Dashboard() {
                   <div className="info-row"><span className="info-k">Vehicle ID</span><span className="info-v">{detailData.vehicle}</span></div>
                   <div className="info-row"><span className="info-k">Customer PO</span><span className="info-v">{detailData.customerPO}</span></div>
                   <div className="info-row"><span className="info-k">Contract ID</span><span className="info-v">{detailData.contractId}</span></div>
-                  <div className="info-row"><span className="info-k">{detailEffStep >= 2 ? 'Delivered Date' : 'Delivery Date'}</span><span className="info-v">{detailEffStep >= 2 ? detailData.deliveredAt : detailData.date}</span></div>
-                  <div className="info-row"><span className="info-k">Site Arrival</span><span className="info-v">{detailData.arrival}</span></div>
+                  <div className="info-row"><span className="info-k">{detailEffStep >= 2 ? 'Delivered Date' : 'Delivery Date'}</span><span className="info-v">{detailEffStep >= 2 ? (detailData.deliveredAt || detailData.date) : detailData.date}</span></div>
+                  <div className="info-row"><span className="info-k">Site Arrival</span><span className="info-v">{detailData.arrival || '9:00 AM'}</span></div>
                 </div>
                 <div>
                   <div className="info-col-title">Crew Details</div>
@@ -896,7 +896,7 @@ export default function Dashboard() {
               </div>
             </div>
             
-            {detailEffStep === 3 && (
+            {detailEffStep === 2 && !signed[detailData?.id] && (
               <div style={{ padding: '20px 28px', background: '#F8FAFD', borderTop: '1px solid #E8EDF3', display: 'flex', justifyContent: 'flex-end', position: 'sticky', bottom: 0 }}>
                 <button className="btn-orange" onClick={() => { setScreen('sign'); setSelectedSignId(detailData.id); setDetailId(null); }}><i className="ti ti-signature" style={{ fontSize: '15px' }}></i>Sign Docket</button>
               </div>
